@@ -269,7 +269,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2e97efe9a22e974b8b02a655772b2e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraRig
-  pitch: 40
+  pitch: 37.8
   startYaw: 45
   margin: 1.15
   smoothTime: 0.25
@@ -470,6 +470,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TileOverlay
   moveColor: {r: 0.4, g: 0.85, b: 1, a: 0.55}
   attackColor: {r: 1, g: 0.3, b: 0.3, a: 0.5}
+  enemyMoveColor: {r: 0.65, g: 0.65, b: 0.65, a: 0.6}
   overlayMaterial: {fileID: 0}
 --- !u!114 &677714469
 MonoBehaviour:

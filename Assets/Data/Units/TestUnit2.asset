@@ -17,4 +17,5 @@ MonoBehaviour:
   attack: 3
   moveRange: 4
   attackRange: 3
+  attackPattern: {fileID: 11400000, guid: 00547aa494d284d45a1b5fa508e95476, type: 2}
   modelPrefab: {fileID: 0}

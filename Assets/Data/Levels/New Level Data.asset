@@ -15,7 +15,7 @@ MonoBehaviour:
   levelName: 
   layout: g0
   spawns: []
-  width: 0
-  depth: 0
-  tileHeights: 
-  tileTypes: 
+  width: 1
+  depth: 1
+  tileHeights: 00000000i
+  tileTypes: 00000000i
