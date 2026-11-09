@@ -61,7 +61,7 @@ public class BattleHUD : MonoBehaviour
         string turn = battle == null ? "" : "   (turn " + battle.TurnNumber + ")";
         string ap = battle == null || battle.CurrentTeam != Team.Player ? "" :
             "   AP " + battle.Points.Remaining + " / " + battle.Points.Max;
-        GUILayout.Label(who + turn + ap, GUILayout.Width(260));
+        GUILayout.Label(who + turn + ap, GUILayout.Width(380));
         GUILayout.FlexibleSpace();
 
         bool busy = BattleInput.Instance != null && BattleInput.Instance.IsMoving;
