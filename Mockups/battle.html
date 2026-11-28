@@ -27,7 +27,7 @@
         <div class="ap__label"><b>2 / 3</b> ACTION POINTS</div>
     </div>
 
-    <button class="menu-button shape-cut-left">MENU</button>
+    <button class="menu-button shape-cut-left" id="menuButton">MENU</button>
 
     <!-- unit card -->
     <div class="unit-card" id="card">
@@ -69,12 +69,8 @@
 
     <!-- action fan, anchored to the selected unit by board.js -->
     <div class="fan" id="fan">
-        <svg class="fan__arc" width="220" height="150" viewBox="0 0 220 150">
-            <path d="M 34 52 Q 100 -14 168 60 Q 188 82 182 108" fill="none" stroke="#17161b" stroke-width="3"/>
-        </svg>
         <button class="fan__button fan__skill shape-diamond" id="skillButton">Sweep<small>1 AP</small></button>
         <button class="fan__button fan__wait shape-diamond">Wait</button>
-        <button class="fan__button fan__close shape-diamond">&times;</button>
     </div>
 
     <!-- floating numbers -->
@@ -104,9 +100,18 @@
 
     <button class="end-turn">END TURN</button>
 
-    <div class="banner hidden" id="banner">
-        <div class="banner__title" id="bannerTitle">VICTORY</div>
-        <div class="banner__sub" id="bannerSub">The ridge is yours</div>
+    <div class="overlay hidden" id="overlay">
+        <div class="overlay__dim"></div>
+        <div class="banner">
+            <div class="banner__title" id="bannerTitle">VICTORY</div>
+            <div class="banner__sub">SNIPER RIDGE</div>
+        </div>
+        <div class="score" id="score">
+            <div class="score__item score__item--earned"><i class="star star--on"></i><span class="score__label">VICTORY</span></div>
+            <div class="score__item score__item--earned"><i class="star star--on"></i><span class="score__label">NO ALLY LOST</span></div>
+            <div class="score__item"><i class="star"></i><span class="score__label">WITHIN 8 TURNS</span></div>
+        </div>
+        <div class="actions" id="actions"></div>
     </div>
 </div>
 
@@ -114,6 +119,7 @@
     <button data-state="ally" class="on">Ally selected</button>
     <button data-state="enemy">Enemy inspected</button>
     <button data-state="aim">Aiming a skill</button>
+    <button data-state="pause">Paused</button>
     <button data-state="victory">Victory</button>
     <button data-state="defeat">Defeat</button>
     <button id="toggleNumbers" class="on">Floating numbers</button>

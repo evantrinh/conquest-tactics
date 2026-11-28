@@ -132,11 +132,16 @@
         ring(enemy ? 5 : 3, 6);
 
         var over = state === 'victory' || state === 'defeat';
+        var open = over || state === 'pause';
         show('fan', state === 'ally');
-        show('banner', over);
-        document.getElementById('banner').classList.toggle('banner--defeat', state === 'defeat');
-        text('bannerTitle', state === 'defeat' ? 'DEFEAT' : 'VICTORY');
-        text('bannerSub', state === 'defeat' ? 'Your line has broken' : 'The ridge is yours');
+        show('score', state === 'victory');
+        document.getElementById('overlay').className = 'overlay' + (open ? ' overlay--' + state : ' hidden');
+        text('bannerTitle', state === 'pause' ? 'PAUSED' : state === 'defeat' ? 'DEFEAT' : 'VICTORY');
+        var buttons = state === 'pause' ? ['RESUME', 'RESTART', 'LEVEL SELECT', 'MAIN MENU']
+            : state === 'victory' ? ['NEXT LEVEL', 'RETRY', 'LEVEL SELECT'] : ['RETRY', 'LEVEL SELECT'];
+        document.getElementById('actions').innerHTML = buttons.map(function (label, i) {
+            return '<button class="action shape-slant' + (i === 0 ? ' action--primary' : '') + '">' + label + '</button>';
+        }).join('');
         document.getElementById('stage').classList.toggle('stage--enemy-turn', state === 'defeat');
         text('turnOwner', state === 'defeat' ? 'Enemy turn' : 'Your turn');
         drawBoard();
@@ -148,6 +153,10 @@
 
     document.querySelectorAll('[data-state]').forEach(function (b) {
         b.addEventListener('click', function () { setState(b.dataset.state); });
+    });
+    document.getElementById('menuButton').addEventListener('click', function () { setState('pause'); });
+    document.getElementById('actions').addEventListener('click', function (e) {
+        if (e.target.textContent === 'RESUME') setState('ally');
     });
     document.getElementById('toggleNumbers').addEventListener('click', function (e) {
         var on = e.target.classList.toggle('on');

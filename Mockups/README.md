@@ -11,6 +11,7 @@ The buttons under the battle screen switch states. `battle.html#enemy`, `#aim`, 
 | `theme.css` | `Assets/UI/Shared/Theme.uss`, `Widgets/HpBar`, floating numbers in `AttackFeedback` |
 | `battle.css`, `battle.html` | `UI/Battle`, `UI/UnitCard`, `UI/ActionFan`, `Widgets/UnitChip`, `Widgets/SkillRing`, `Widgets/Pips` |
 | `menu.css`, `menu.html` | `UI/Menu` |
+| Pause, victory and defeat in `battle.html` | `UI/Battle/BattleOverlay.cs` |
 | `board.js` | Nothing. It fakes a battlefield |
 
 Class names match the USS class names where the element already exists. The stage is 1280 by 720, the reference resolution in `PanelSettings`, so pixel values carry over.
@@ -34,10 +35,14 @@ These need a small custom element in Unity, so use them on purpose:
 
 ## Fonts
 
-- **Cinzel** for names, titles and buttons. Roman inscription capitals, which reads as old without being hard to read.
+- **Cinzel Bold** for names, titles, buttons and the floating numbers. Roman inscription capitals, which reads as old without being hard to read.
 - **Barlow Condensed** for numbers and body text.
 
-Both are free under the SIL Open Font License and load from Google Fonts here. Unity needs the `.ttf` files in the project, made into Font Assets.
+Both are free under the SIL Open Font License. They load from Google Fonts here, and the game's copies are in `Assets/UI/Fonts/`.
+
+## Stars
+
+One for winning, one for losing no ally, one for winning within 8 turns. The best result per level is kept.
 
 ## Colour meanings
 
