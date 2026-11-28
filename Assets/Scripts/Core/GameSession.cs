@@ -5,4 +5,5 @@ public static class GameSession
 {
     public static CampaignData selectedCampaign;
     public static LevelData selectedLevel;
+    public static bool openLevelSelect;   // set when leaving a battle to pick another level
 }

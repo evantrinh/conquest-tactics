@@ -4,23 +4,13 @@
 }
 
 .pips__pip {
-    width: 14px;
-    height: 14px;
-    margin-right: 4px;
-    background-color: var(--c-track);
+    width: 24px;
+    height: 20px;
+    margin-left: 2px;
+    margin-right: 2px;
+    -unity-background-image-tint-color: var(--c-ink-2);
 }
 
-.pips__pip--filled {
-    background-color: var(--c-fill);
-}
-
-.pips--diamond .pips__pip {
-    width: 12px;
-    height: 12px;
-    margin-right: 12px;
-    rotate: 45deg;
-}
-
-.pips--diamond .pips__pip--filled {
-    background-color: var(--c-ready);
+.pips .pips__pip--filled {
+    -unity-background-image-tint-color: var(--c-gold);
 }

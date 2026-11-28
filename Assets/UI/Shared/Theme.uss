@@ -1,11 +1,55 @@
+/* Shared tokens. Mirrors Mockups/theme.css. */
 :root {
-    --c-panel: rgb(30, 30, 30);
-    --c-text: rgb(255, 255, 255);
-    --c-muted: rgb(160, 160, 160);
-    --c-track: rgb(70, 70, 70);
-    --c-fill: rgb(120, 200, 120);
-    --c-ready: rgb(240, 190, 60);
-    --c-accent: rgb(60, 130, 245);
+    --c-ink: rgb(23, 22, 27);
+    --c-ink-2: rgb(42, 40, 48);
+    --c-paper: rgb(237, 230, 211);
+    --c-paper-2: rgb(214, 204, 178);
+
+    --c-text: rgb(244, 239, 226);
+    --c-text-muted: rgb(156, 150, 138);
+    --c-text-dark: rgb(27, 26, 31);
+    --c-text-dark-muted: rgb(107, 100, 85);
+
+    --c-player: rgb(47, 111, 180);
+    --c-enemy: rgb(181, 56, 47);
+    --c-gold: rgb(219, 165, 58);
+    --c-hp: rgb(116, 179, 90);
+    --c-hp-low: rgb(217, 118, 46);
+    --c-sp: rgb(63, 166, 160);
+    --c-heal: rgb(127, 224, 138);
+}
+
+/* The root of every screen sets the body font */
+.screen {
+    -unity-font-definition: url("../Fonts/BarlowCondensed-Medium.ttf");
+}
+
+.screen .unity-label {
+    margin: 0;
+    padding: 0;
+    color: var(--c-text);
+}
+
+.screen .font-display {
+    -unity-font-definition: url("../Fonts/Cinzel-Bold.ttf");
+}
+
+.screen .font-bold {
+    -unity-font-definition: url("../Fonts/BarlowCondensed-Bold.ttf");
+}
+
+.shape {
+    -unity-background-image-tint-color: rgba(0, 0, 0, 0);
+}
+
+.star {
+    width: 20px;
+    height: 20px;
+    -unity-background-image-tint-color: var(--c-ink-2);
+}
+
+.screen .star--on {
+    -unity-background-image-tint-color: var(--c-gold);
 }
 
 .hidden {

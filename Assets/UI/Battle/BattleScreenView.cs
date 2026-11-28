@@ -1,22 +1,31 @@
+using System;
 using System.Collections.Generic;
 using ContourUI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
-// The top bar, the roster, End turn and the result banner of the battle screen.
-// BattleInput asks BlocksPoint so that clicks on the interface do not also click the board.
+// The battle screen: top bar, roster, End turn, and the flow around a level: pause, restart, finishing and
+// moving on. BattleInput asks BlocksPoint so that clicks on the interface do not also click the board.
 [RequireComponent(typeof(UIDocument))]
 public class BattleScreenView : MonoBehaviour
 {
     public static BattleScreenView Instance { get; private set; }
 
     public string menuSceneName = "Menu";
+    [Tooltip("Seconds between the last blow and the result screen.")]
+    public float resultDelay = 1.2f;
 
-    VisualElement root, roster;
-    Label levelLabel, turnLabel, apLabel, banner;
+    public bool IsOverlayOpen => overlay != null && overlay.IsOpen;
+    public bool IsPaused => overlay != null && overlay.IsPaused;
+
+    VisualElement root, roster, stripe, endTurnButton;
+    Label levelLabel, turnLabel, turnOwner, apValue;
     Pips apPips;
-    Button endTurnButton, menuButton;
+    BattleOverlay overlay;
+    WorldOverlay world;
+    Camera cam;
+    bool lostAlly;
     readonly Dictionary<Unit, UnitChip> chips = new Dictionary<Unit, UnitChip>();
     readonly List<Unit> gone = new List<Unit>();
 
@@ -26,26 +35,33 @@ public class BattleScreenView : MonoBehaviour
     {
         root = GetComponent<UIDocument>().rootVisualElement;
         roster = root.Q<VisualElement>("roster");
+        stripe = root.Q<VisualElement>("stripe");
         levelLabel = root.Q<Label>("levelLabel");
         turnLabel = root.Q<Label>("turnLabel");
-        apLabel = root.Q<Label>("apLabel");
-        banner = root.Q<Label>("banner");
+        turnOwner = root.Q<Label>("turnOwner");
+        apValue = root.Q<Label>("apValue");
         apPips = root.Q<Pips>("apPips");
-        endTurnButton = root.Q<Button>("endTurnButton");
-        menuButton = root.Q<Button>("menuButton");
+        endTurnButton = root.Q<VisualElement>("endTurnButton");
 
-        endTurnButton.clicked += OnEndTurn;
-        menuButton.clicked += OnMenu;
+        endTurnButton.AddManipulator(new Clickable(OnEndTurn));
+        root.Q<VisualElement>("menuButton").AddManipulator(new Clickable(Pause));
+
+        overlay = new BattleOverlay(root.Q<VisualElement>("overlayHost"));
+        world = new WorldOverlay(root.Q<VisualElement>("worldLayer"));
+
         GameEvents.OnUnitSpawned += OnSpawned;
+        GameEvents.OnUnitKilled += OnKilled;
         GameEvents.OnLevelEnded += OnLevelEnded;
     }
 
     void OnDisable()
     {
-        endTurnButton.clicked -= OnEndTurn;
-        menuButton.clicked -= OnMenu;
         GameEvents.OnUnitSpawned -= OnSpawned;
+        GameEvents.OnUnitKilled -= OnKilled;
         GameEvents.OnLevelEnded -= OnLevelEnded;
+        if (world != null) world.Dispose();
+        if (overlay != null) overlay.Close();
+        Time.timeScale = 1f;
     }
 
     // True when the pointer is over a part of the interface that takes clicks
@@ -55,6 +71,19 @@ public class BattleScreenView : MonoBehaviour
         if (panel == null) return false;
         var point = RuntimePanelUtils.ScreenToPanel(panel, new Vector2(mouse.x, Screen.height - mouse.y));
         return panel.Pick(point) != null;
+    }
+
+    public void Pause()
+    {
+        var battle = BattleManager.Instance;
+        if (IsOverlayOpen || (battle != null && battle.LevelOver)) return;
+        overlay.ShowPause(LevelName(),
+            ("RESUME", Resume), ("RESTART", Restart), ("LEVEL SELECT", LevelSelect), ("MAIN MENU", MainMenu));
+    }
+
+    public void Resume()
+    {
+        if (IsPaused) overlay.Close();
     }
 
     void OnSpawned(Unit unit)
@@ -67,10 +96,87 @@ public class BattleScreenView : MonoBehaviour
         chips[unit] = chip;
     }
 
+    void OnKilled(Unit unit)
+    {
+        if (unit.team == Team.Player) lostAlly = true;
+    }
+
     void OnLevelEnded(bool playerWon)
     {
-        banner.text = playerWon ? "Victory" : "Defeat";
-        banner.AddToClassList("banner--shown");
+        var level = CurrentLevel();
+        int turns = BattleManager.Instance.TurnNumber;
+        if (playerWon) LevelScore.Record(level, LevelScore.Stars(true, lostAlly, turns));
+
+        // Wait for the last unit to fall before covering the board
+        root.schedule.Execute(() => ShowResult(playerWon, turns)).StartingIn((long)(resultDelay * 1000));
+    }
+
+    void ShowResult(bool playerWon, int turns)
+    {
+        if (!playerWon)
+        {
+            overlay.ShowDefeat(LevelName(), ("RETRY", Restart), ("LEVEL SELECT", LevelSelect));
+            return;
+        }
+
+        var score = new[]
+        {
+            ("VICTORY", true),
+            ("NO ALLY LOST", !lostAlly),
+            ("WITHIN " + LevelScore.ParTurns + " TURNS", turns <= LevelScore.ParTurns)
+        };
+
+        var buttons = new List<(string, Action)>();
+        var next = NextLevel();
+        if (next != null) buttons.Add(("NEXT LEVEL", () => Load(next)));
+        buttons.Add(("RETRY", Restart));
+        buttons.Add(("LEVEL SELECT", LevelSelect));
+        overlay.ShowVictory(LevelName(), score, buttons.ToArray());
+    }
+
+    static LevelData CurrentLevel() => GridManager.Instance == null ? null : GridManager.Instance.level;
+
+    static string LevelName()
+    {
+        var level = CurrentLevel();
+        if (level == null) return "";
+        return string.IsNullOrEmpty(level.levelName) ? level.name : level.levelName;
+    }
+
+    // The level after this one in the chosen campaign, or null
+    static LevelData NextLevel()
+    {
+        var campaign = GameSession.selectedCampaign;
+        if (campaign == null || campaign.levels == null) return null;
+        int at = Array.IndexOf(campaign.levels, CurrentLevel());
+        return at >= 0 && at + 1 < campaign.levels.Length ? campaign.levels[at + 1] : null;
+    }
+
+    void Restart() => Load(CurrentLevel());
+
+    void Load(LevelData level)
+    {
+        Time.timeScale = 1f;
+        GameSession.selectedLevel = level;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    void LevelSelect()
+    {
+        GameSession.openLevelSelect = true;
+        LeaveToMenu();
+    }
+
+    void MainMenu()
+    {
+        GameSession.openLevelSelect = false;
+        LeaveToMenu();
+    }
+
+    void LeaveToMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(menuSceneName);
     }
 
     void OnEndTurn()
@@ -79,28 +185,27 @@ public class BattleScreenView : MonoBehaviour
         if (battle != null && battle.CurrentTeam == Team.Player) battle.EndTurn();
     }
 
-    void OnMenu() => SceneManager.LoadScene(menuSceneName);
-
     void Update()
     {
         var battle = BattleManager.Instance;
         if (battle == null) return;
         var input = BattleInput.Instance;
 
-        var level = GridManager.Instance == null ? null : GridManager.Instance.level;
-        levelLabel.text = level == null ? "" : (string.IsNullOrEmpty(level.levelName) ? level.name : level.levelName);
-
-        bool playerTurn = battle.CurrentTeam == Team.Player && !battle.LevelOver;
-        turnLabel.text = "Turn " + battle.TurnNumber + "   " + (battle.CurrentTeam == Team.Player ? "Your turn" : "Enemy turn");
-        apLabel.text = "Action points " + battle.Points.Remaining + " / " + battle.Points.Max;
+        bool playerSide = battle.CurrentTeam == Team.Player;
+        levelLabel.text = LevelName();
+        turnLabel.text = "Turn " + battle.TurnNumber;
+        turnOwner.text = playerSide ? "Your turn" : "Enemy turn";
+        turnOwner.EnableInClassList("level-plate__owner--enemy", !playerSide);
+        stripe.EnableInClassList("level-plate__stripe--enemy", !playerSide);
+        apValue.text = battle.Points.Remaining + " / " + battle.Points.Max;
         apPips.SetPips(battle.Points.Remaining, battle.Points.Max);
-        endTurnButton.SetEnabled(playerTurn && !input.IsMoving);
+        endTurnButton.SetEnabled(playerSide && !battle.LevelOver && !input.IsMoving);
 
         gone.Clear();
         foreach (var pair in chips)
         {
             var unit = pair.Key;
-            if (unit == null) { gone.Add(unit); continue; }
+            if (unit == null || unit.currentHP <= 0) { gone.Add(unit); continue; }
 
             pair.Value.Show(unit.data.displayName, unit.currentHP, UnitStats.MaxHP(unit), battle.CanSelect(unit));
             pair.Value.SetSelected(input.Selected == unit);
@@ -110,5 +215,13 @@ public class BattleScreenView : MonoBehaviour
             chips[unit].RemoveFromHierarchy();
             chips.Remove(unit);
         }
+    }
+
+    // After the camera has moved, so the bars do not trail behind their units
+    void LateUpdate()
+    {
+        if (BattleManager.Instance == null) return;
+        if (cam == null) cam = Camera.main;
+        if (world != null) world.Tick(cam, Time.deltaTime);
     }
 }

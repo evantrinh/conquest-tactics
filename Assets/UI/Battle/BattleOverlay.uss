@@ -1,0 +1,137 @@
+/* Mirrors the pause, victory and defeat screens in Mockups/battle.css */
+.overlay-host {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.overlay__dim {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: var(--c-ink);
+    opacity: 0.74;
+}
+
+.banner {
+    position: absolute;
+    left: -60px;
+    right: -60px;
+    top: 172px;
+    height: 128px;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--c-ink);
+    border-top-width: 6px;
+    border-bottom-width: 6px;
+    border-top-color: var(--c-paper);
+    border-bottom-color: var(--c-paper);
+    rotate: -4deg;
+}
+
+.overlay--victory .banner {
+    border-top-color: var(--c-gold);
+    border-bottom-color: var(--c-gold);
+}
+
+.overlay--defeat .banner {
+    border-top-color: var(--c-enemy);
+    border-bottom-color: var(--c-enemy);
+}
+
+.screen .banner__title {
+    font-size: 60px;
+    letter-spacing: 16px;
+}
+
+.screen .banner__sub {
+    font-size: 18px;
+    letter-spacing: 3px;
+    color: var(--c-text-muted);
+}
+
+.score {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 358px;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.score__item {
+    width: 180px;
+    align-items: center;
+}
+
+.score__star {
+    width: 64px;
+    height: 64px;
+}
+
+.screen .score__label {
+    margin-top: 10px;
+    font-size: 16px;
+    letter-spacing: 2px;
+    color: var(--c-text-muted);
+}
+
+.screen .score__item--earned .score__label {
+    color: var(--c-text);
+}
+
+.actions {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 524px;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.overlay--pause .actions {
+    top: 392px;
+}
+
+.action {
+    width: 220px;
+    height: 54px;
+    margin-left: 6px;
+    margin-right: 6px;
+    align-items: center;
+    justify-content: center;
+    -unity-background-image-tint-color: var(--c-ink-2);
+}
+
+.screen .action__text {
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+.screen .action--primary {
+    -unity-background-image-tint-color: var(--c-paper);
+}
+
+.screen .action--primary .action__text {
+    color: var(--c-text-dark);
+}
+
+.screen .action:hover {
+    -unity-background-image-tint-color: var(--c-gold);
+}
+
+.screen .action:hover .action__text {
+    color: var(--c-text-dark);
+}

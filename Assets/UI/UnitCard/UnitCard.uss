@@ -1,15 +1,10 @@
+/* Mirrors the unit card in Mockups/battle.css */
 .unit-card {
     position: absolute;
     left: 16px;
-    top: 76px;
-    width: 260px;
-    padding: 12px;
-    background-color: var(--c-panel);
+    top: 98px;
+    width: 300px;
     display: none;
-}
-
-.unit-card .unity-label {
-    color: var(--c-text);
 }
 
 .unit-card--shown {
@@ -19,67 +14,147 @@
 .unit-card__header {
     flex-direction: row;
     align-items: center;
+    height: 74px;
+    -unity-background-image-tint-color: var(--c-paper);
 }
 
 .unit-card__portrait {
-    width: 48px;
-    height: 48px;
-    margin-right: 12px;
-    background-color: var(--c-track);
-    font-size: 20px;
+    width: 56px;
+    height: 74px;
+    margin-right: 8px;
+    padding-right: 8px;
+    justify-content: center;
+    -unity-background-image-tint-color: var(--c-player);
+}
+
+.unit-card--enemy .unit-card__portrait {
+    -unity-background-image-tint-color: var(--c-enemy);
+}
+
+.screen .unit-card__initial {
+    font-size: 30px;
+    color: var(--c-paper);
     -unity-text-align: middle-center;
 }
 
-.unit-card__name {
-    font-size: 16px;
-    -unity-font-style: bold;
+.screen .unit-card__name {
+    font-size: 23px;
+    color: var(--c-text-dark);
 }
 
-.unit-card .unit-card__subtitle {
-    color: var(--c-muted);
-    font-size: 12px;
+.screen .unit-card__subtitle {
+    font-size: 15px;
+    letter-spacing: 1px;
+    color: var(--c-text-dark-muted);
+}
+
+.unit-card__body {
+    padding: 12px 14px 14px 14px;
+    background-color: var(--c-ink);
 }
 
 .unit-card__vitals {
     flex-direction: row;
     align-items: center;
-    margin-top: 12px;
 }
 
 .unit-card__hp {
     flex-grow: 1;
-    margin-right: 12px;
+    margin-right: 14px;
 }
 
-.unit-card__sp {
-    align-items: center;
+.unit-card__hp-number {
+    flex-direction: row;
+    align-items: flex-end;
+    margin-bottom: 4px;
 }
 
-.unit-card .hp-bar {
-    flex-direction: column;
-    align-items: stretch;
+.screen .unit-card__hp-value {
+    font-size: 40px;
 }
 
-.unit-card .hp-bar__text {
-    width: auto;
-    margin-left: 0;
-    margin-top: 4px;
-    -unity-text-align: middle-left;
+.screen .unit-card__hp-max {
+    margin-left: 4px;
+    margin-bottom: 4px;
+    font-size: 18px;
+    color: var(--c-text-muted);
+}
+
+.screen .unit-card__hp-tag {
+    flex-grow: 1;
+    margin-bottom: 4px;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--c-text-muted);
+    -unity-text-align: lower-right;
 }
 
 .unit-card__stats {
     flex-direction: row;
     margin-top: 12px;
+    padding-top: 8px;
+    border-top-width: 2px;
+    border-top-color: var(--c-ink-2);
 }
 
 .unit-card__stat {
     flex-grow: 1;
+    flex-basis: 0;
+}
+
+.screen .unit-card__stat-value {
+    font-size: 28px;
+}
+
+.screen .unit-card__stat-label {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--c-text-muted);
 }
 
 .unit-card__skill {
-    margin-top: 12px;
+    padding: 9px 16px 14px 14px;
+    -unity-background-image-tint-color: var(--c-paper-2);
 }
 
-.unit-card__skill-name {
-    -unity-font-style: bold;
+.unit-card__skill-head {
+    flex-direction: row;
+    align-items: center;
+}
+
+.screen .unit-card__skill-name {
+    flex-grow: 1;
+    font-size: 18px;
+    color: var(--c-text-dark);
+}
+
+.tag {
+    height: 20px;
+    margin-left: 4px;
+    padding-left: 12px;
+    padding-right: 12px;
+    justify-content: center;
+}
+
+.tag--sp {
+    -unity-background-image-tint-color: var(--c-sp);
+}
+
+.tag--ap {
+    -unity-background-image-tint-color: var(--c-ink);
+}
+
+.screen .tag__text {
+    font-size: 14px;
+}
+
+.screen .tag--ap .tag__text {
+    color: var(--c-gold);
+}
+
+.screen .unit-card__skill-description {
+    margin-top: 5px;
+    font-size: 16px;
+    white-space: normal;
+    color: var(--c-text-dark);
 }

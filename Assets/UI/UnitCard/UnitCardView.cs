@@ -7,8 +7,9 @@ using UnityEngine.UIElements;
 [RequireComponent(typeof(UIDocument))]
 public class UnitCardView : MonoBehaviour
 {
-    VisualElement card, skillBlock;
-    Label portrait, nameLabel, subtitle, attackStat, moveStat, rangeStat, statusLabel, skillName, skillDescription;
+    VisualElement card, skillBlock, apTag;
+    Label portrait, nameLabel, subtitle, hpValue, hpMax, attackStat, moveStat, rangeStat;
+    Label skillName, skillSp, skillAp, skillDescription;
     HpBar hpBar;
     SkillRing spRing;
     Unit shown;
@@ -18,14 +19,18 @@ public class UnitCardView : MonoBehaviour
         var root = GetComponent<UIDocument>().rootVisualElement;
         card = root.Q<VisualElement>("unitCard");
         skillBlock = root.Q<VisualElement>("skillBlock");
+        apTag = root.Q<VisualElement>("apTag");
         portrait = root.Q<Label>("portrait");
         nameLabel = root.Q<Label>("unitName");
         subtitle = root.Q<Label>("unitSubtitle");
+        hpValue = root.Q<Label>("hpValue");
+        hpMax = root.Q<Label>("hpMax");
         attackStat = root.Q<Label>("attackStat");
         moveStat = root.Q<Label>("moveStat");
         rangeStat = root.Q<Label>("rangeStat");
-        statusLabel = root.Q<Label>("statusLabel");
         skillName = root.Q<Label>("skillName");
+        skillSp = root.Q<Label>("skillSp");
+        skillAp = root.Q<Label>("skillAp");
         skillDescription = root.Q<Label>("skillDescription");
         hpBar = root.Q<HpBar>("hpBar");
         spRing = root.Q<SkillRing>("spRing");
@@ -65,32 +70,39 @@ public class UnitCardView : MonoBehaviour
         bool ours = unit.team == Team.Player;
         var skill = UnitStats.Skill(unit);
 
+        card.EnableInClassList("unit-card--enemy", !ours);
+        hpBar.EnableInClassList("hp-bar--enemy", !ours);
+
         string unitName = unit.data.displayName;
         portrait.text = string.IsNullOrEmpty(unitName) ? "" : unitName.Substring(0, 1);
         nameLabel.text = unitName;
-        subtitle.text = ours ? unit.team + "  " + (battle.CanSelect(unit) ? "Ready" : "Done") : unit.team.ToString();
-        hpBar.SetHp(unit.currentHP, UnitStats.MaxHP(unit));
+        subtitle.text = ours ? "PLAYER / " + Status(battle, unit) : "ENEMY";
+
+        int max = UnitStats.MaxHP(unit);
+        hpValue.text = Mathf.Max(0, unit.currentHP).ToString();
+        hpMax.text = "/ " + max;
+        hpBar.SetHp(unit.currentHP, max);
         spRing.SetPoints(battle.SkillPoints.Get(unit), battle.SkillPoints.Cap);
 
-        attackStat.text = "Attack " + UnitStats.Attack(unit);
-        moveStat.text = "Move " + UnitStats.MoveRange(unit);
-        rangeStat.text = "Range " + UnitStats.AttackRange(unit);
-
-        statusLabel.EnableInClassList("hidden", !ours);
-        if (ours)
-        {
-            int moveCost = battle.MoveCost(unit);
-            string move = !battle.CanMove(unit) ? "No move" : "Move " + (moveCost == 0 ? "free" : moveCost + " AP");
-            string act = !battle.CanAct(unit) ? "No attack" : "Attack " + battle.ActionCost(unit) + " AP";
-            statusLabel.text = move + "   " + act;
-        }
+        attackStat.text = UnitStats.Attack(unit).ToString();
+        moveStat.text = UnitStats.MoveRange(unit).ToString();
+        rangeStat.text = UnitStats.AttackRange(unit).ToString();
 
         skillBlock.EnableInClassList("hidden", skill == null);
-        if (skill != null)
-        {
-            string cost = skill.spCost + " SP" + (skill.actionCost > 0 && ours ? "   " + skill.actionCost + " AP" : "");
-            skillName.text = skill.displayName + "   " + cost;
-            skillDescription.text = skill.description;
-        }
+        if (skill == null) return;
+
+        skillName.text = skill.displayName;
+        skillSp.text = skill.spCost + " SP";
+        apTag.EnableInClassList("hidden", !ours || skill.actionCost == 0);
+        skillAp.text = skill.actionCost + " AP";
+        skillDescription.text = skill.description;
+    }
+
+    static string Status(BattleManager battle, Unit unit)
+    {
+        if (!battle.CanSelect(unit)) return "DONE";
+        if (!battle.CanMove(unit)) return "MOVED";
+        if (battle.HasActed(unit)) return "ACTED";
+        return "READY";
     }
 }

@@ -1,24 +1,169 @@
+/* Mirrors Mockups/menu.css */
 .menu-root {
-    flex-grow: 1;
-    align-items: center;
-    padding-top: 100px;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
 }
 
-.menu-root .unity-label {
-    color: var(--c-text);
+.menu-backdrop {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: var(--c-paper);
 }
 
-.menu-title {
-    font-size: 30px;
-    -unity-font-style: bold;
-    margin-bottom: 16px;
+.menu-side,
+.menu-stripe {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.menu-side {
+    width: 640px;
+    -unity-background-image-tint-color: var(--c-ink);
+}
+
+.menu-stripe {
+    width: 664px;
+    -unity-background-image-tint-color: var(--c-enemy);
+}
+
+.screen .menu-title {
+    position: absolute;
+    left: 64px;
+    top: 74px;
+    font-size: 60px;
+    letter-spacing: 4px;
 }
 
 .menu-page {
-    width: 380px;
+    position: absolute;
+    left: 64px;
+    top: 252px;
+    width: 400px;
 }
 
-.menu-page .unity-button {
+.screen .menu-heading {
+    margin-bottom: 14px;
+    font-size: 16px;
+    letter-spacing: 3px;
+    color: var(--c-text-muted);
+}
+
+.menu-item {
+    flex-direction: row;
+    align-items: center;
+    height: 54px;
+    margin-bottom: 8px;
+    padding-left: 18px;
+    -unity-background-image-tint-color: var(--c-ink-2);
+    transition-property: padding-left;
+    transition-duration: 0.12s;
+}
+
+.menu-item:hover {
+    padding-left: 30px;
+    -unity-background-image-tint-color: var(--c-paper);
+}
+
+.screen .menu-item__number {
+    width: 44px;
+    font-size: 21px;
+    color: var(--c-gold);
+}
+
+.screen .menu-item__name {
+    flex-grow: 1;
+    font-size: 21px;
+    letter-spacing: 2px;
+}
+
+.screen .menu-item:hover .menu-item__name {
+    color: var(--c-text-dark);
+}
+
+.screen .menu-item:hover .menu-item__number {
+    color: var(--c-enemy);
+}
+
+.menu-item__stars {
+    flex-direction: row;
+    margin-right: 26px;
+}
+
+.menu-item__stars .star {
+    width: 15px;
+    height: 15px;
+    margin-right: 2px;
+}
+
+.screen .menu-item:hover .star {
+    -unity-background-image-tint-color: var(--c-paper-2);
+}
+
+.screen .menu-item:hover .star--on {
+    -unity-background-image-tint-color: var(--c-gold);
+}
+
+.screen .menu-item--back {
+    width: 160px;
     height: 40px;
-    margin-bottom: 6px;
+    margin-top: 18px;
+}
+
+.screen .menu-item--back .menu-item__name {
+    font-size: 15px;
+}
+
+.menu-feature {
+    position: absolute;
+    right: 64px;
+    bottom: 64px;
+    width: 440px;
+    align-items: flex-end;
+}
+
+.screen .menu-feature__number {
+    font-size: 150px;
+    color: var(--c-paper-2);
+}
+
+.screen .menu-feature__name {
+    font-size: 34px;
+    color: var(--c-text-dark);
+}
+
+.menu-feature__rule {
+    width: 220px;
+    height: 5px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    -unity-background-image-tint-color: var(--c-ink);
+}
+
+.screen .menu-feature__text {
+    font-size: 20px;
+    color: var(--c-text-dark-muted);
+}
+
+.menu-feature__stars {
+    flex-direction: row;
+    margin-top: 12px;
+}
+
+.menu-feature__stars .star {
+    width: 34px;
+    height: 34px;
+    margin-left: 6px;
+    -unity-background-image-tint-color: var(--c-paper-2);
+}
+
+.screen .menu-feature__stars .star--on {
+    -unity-background-image-tint-color: var(--c-gold);
 }

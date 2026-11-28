@@ -1,10 +1,13 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:c="ContourUI">
     <ui:Style src="../Shared/Theme.uss" />
     <ui:Style src="ActionFan.uss" />
     <ui:VisualElement name="fan" class="fan hidden" picking-mode="Ignore">
-        <ui:Button name="skillButton" text="Skill" class="fan__button fan__skill" />
-        <ui:Label name="skillCost" class="fan__cost" picking-mode="Ignore" />
-        <ui:Button name="waitButton" text="Wait" class="fan__button fan__wait" />
-        <ui:Button name="closeButton" text="x" class="fan__button fan__close" />
+        <c:Shape name="skillButton" kind="Diamond" class="fan__button fan__skill">
+            <ui:Label name="skillText" class="font-bold fan__text" picking-mode="Ignore" />
+            <ui:Label name="skillCost" class="font-bold fan__cost" picking-mode="Ignore" />
+        </c:Shape>
+        <c:Shape name="waitButton" kind="Diamond" class="fan__button fan__wait">
+            <ui:Label text="Wait" class="font-bold fan__text" picking-mode="Ignore" />
+        </c:Shape>
     </ui:VisualElement>
 </ui:UXML>

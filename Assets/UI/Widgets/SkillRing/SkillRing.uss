@@ -1,14 +1,23 @@
 .skill-ring {
-    width: 48px;
-    height: 48px;
+    width: 64px;
+    height: 64px;
 }
 
-.skill-ring__count {
+.screen .skill-ring__count {
     position: absolute;
     left: 0;
     right: 0;
-    top: 0;
-    bottom: 0;
-    -unity-text-align: middle-center;
-    color: var(--c-text);
+    top: 11px;
+    font-size: 24px;
+    -unity-text-align: upper-center;
+}
+
+.screen .skill-ring__label {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 37px;
+    font-size: 12px;
+    color: var(--c-text-muted);
+    -unity-text-align: upper-center;
 }

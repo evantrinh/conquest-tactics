@@ -1,21 +1,31 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:c="ContourUI">
     <ui:Style src="../Shared/Theme.uss" />
     <ui:Style src="Menu.uss" />
-    <ui:VisualElement name="menuRoot" class="menu-root" picking-mode="Ignore">
-        <ui:Label name="title" class="menu-title" />
+    <ui:VisualElement name="menuRoot" class="screen menu-root">
+        <!-- A level display can go in the backdrop later. Everything else sits on top of it. -->
+        <ui:VisualElement name="backdrop" class="menu-backdrop" />
+        <c:Shape kind="Wedge" class="menu-stripe" />
+        <c:Shape kind="Wedge" class="menu-side" />
+        <ui:Label name="title" class="font-display menu-title" />
+
         <ui:VisualElement name="homePage" class="menu-page">
-            <ui:Button name="playButton" text="Play" />
-            <ui:Button name="quitButton" text="Quit" />
+            <ui:VisualElement name="homeList" />
         </ui:VisualElement>
         <ui:VisualElement name="campaignPage" class="menu-page hidden">
-            <ui:Label text="Choose a campaign" />
+            <ui:Label text="CHOOSE A CAMPAIGN" class="menu-heading" />
             <ui:VisualElement name="campaignList" />
-            <ui:Button name="campaignBack" text="Back" />
         </ui:VisualElement>
         <ui:VisualElement name="levelPage" class="menu-page hidden">
-            <ui:Label name="campaignDescription" />
+            <ui:Label name="levelHeading" class="menu-heading" />
             <ui:VisualElement name="levelList" />
-            <ui:Button name="levelBack" text="Back" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="feature" class="menu-feature hidden" picking-mode="Ignore">
+            <ui:Label name="featureNumber" class="font-display menu-feature__number" />
+            <ui:Label name="featureName" class="font-display menu-feature__name" />
+            <c:Shape kind="Slant" class="menu-feature__rule" />
+            <ui:Label name="featureText" class="menu-feature__text" />
+            <ui:VisualElement name="featureStars" class="menu-feature__stars" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
