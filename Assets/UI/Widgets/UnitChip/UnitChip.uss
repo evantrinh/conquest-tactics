@@ -1,33 +1,66 @@
 .unit-chip {
-    width: 60px;
-    padding: 6px;
-    margin-right: 8px;
-    background-color: var(--c-panel);
-    border-width: 2px;
-    border-color: var(--c-panel);
+    width: 76px;
+    height: 84px;
+    margin-right: -4px;
+    -unity-background-image-tint-color: var(--c-ink);
 }
 
-.unit-chip--selected {
-    border-color: var(--c-accent);
-}
-
-.unit-chip__portrait {
-    height: 32px;
-    margin-bottom: 6px;
-    background-color: var(--c-track);
-    color: var(--c-text);
-    -unity-text-align: middle-center;
-}
-
-.unit-chip .hp-bar__text {
-    display: none;
-}
-
-.unit-chip__dot {
+.unit-chip__band {
     position: absolute;
-    right: 4px;
-    top: 4px;
-    width: 8px;
-    height: 8px;
-    background-color: var(--c-ready);
+    left: 12px;
+    right: 0;
+    top: 0;
+    height: 5px;
+    background-color: var(--c-ink-2);
+}
+
+.screen .unit-chip__portrait {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 16px;
+    font-size: 28px;
+    -unity-text-align: upper-center;
+}
+
+.unit-chip__hp {
+    position: absolute;
+    left: 16px;
+    right: 18px;
+    bottom: 12px;
+}
+
+.unit-chip .hp-bar__track {
+    height: 6px;
+}
+
+.unit-chip__ready {
+    position: absolute;
+    right: 12px;
+    top: 11px;
+    width: 9px;
+    height: 9px;
+    background-color: var(--c-gold);
+    rotate: 45deg;
+}
+
+.screen .unit-chip--selected {
+    height: 96px;
+    -unity-background-image-tint-color: var(--c-paper);
+}
+
+.unit-chip--selected .unit-chip__band {
+    background-color: var(--c-player);
+}
+
+.screen .unit-chip--selected .unit-chip__portrait {
+    color: var(--c-text-dark);
+}
+
+.unit-chip--selected .hp-bar__track {
+    -unity-background-image-tint-color: var(--c-paper-2);
+}
+
+.unit-chip--done {
+    opacity: 0.55;
 }

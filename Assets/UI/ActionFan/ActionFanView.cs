@@ -1,34 +1,25 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-// Round buttons that fan out beside the selected player unit: its skill, wait, and close.
+// Diamond buttons that fan out beside the selected player unit: its skill and wait.
 [RequireComponent(typeof(UIDocument))]
 public class ActionFanView : MonoBehaviour
 {
-    VisualElement fan;
-    Button skillButton, waitButton, closeButton;
-    Label skillCost;
+    VisualElement fan, skillButton, waitButton;
+    Label skillText, skillCost;
     Camera cam;
 
     void OnEnable()
     {
         var root = GetComponent<UIDocument>().rootVisualElement;
         fan = root.Q<VisualElement>("fan");
-        skillButton = root.Q<Button>("skillButton");
-        waitButton = root.Q<Button>("waitButton");
-        closeButton = root.Q<Button>("closeButton");
+        skillButton = root.Q<VisualElement>("skillButton");
+        waitButton = root.Q<VisualElement>("waitButton");
+        skillText = root.Q<Label>("skillText");
         skillCost = root.Q<Label>("skillCost");
 
-        skillButton.clicked += OnSkill;
-        waitButton.clicked += OnWait;
-        closeButton.clicked += OnClose;
-    }
-
-    void OnDisable()
-    {
-        skillButton.clicked -= OnSkill;
-        waitButton.clicked -= OnWait;
-        closeButton.clicked -= OnClose;
+        skillButton.AddManipulator(new Clickable(OnSkill));
+        waitButton.AddManipulator(new Clickable(OnWait));
     }
 
     void Update()
@@ -50,9 +41,9 @@ public class ActionFanView : MonoBehaviour
 
         var skill = UnitStats.Skill(unit);
         skillButton.EnableInClassList("hidden", skill == null);
-        skillCost.EnableInClassList("hidden", skill == null);
         if (skill != null)
         {
+            skillText.text = skill.displayName;
             skillCost.text = skill.actionCost + " AP";
             skillButton.SetEnabled(input.IsSelecting && battle.CanCast(unit, skill));
         }
@@ -61,5 +52,4 @@ public class ActionFanView : MonoBehaviour
 
     void OnSkill() => BattleInput.Instance.BeginTargeting();
     void OnWait() => BattleInput.Instance.WaitSelected();
-    void OnClose() => BattleInput.Instance.Cancel();
 }

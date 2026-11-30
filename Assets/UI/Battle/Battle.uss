@@ -1,3 +1,4 @@
+/* Mirrors the battle screen in Mockups/battle.css */
 .battle-root {
     position: absolute;
     left: 0;
@@ -6,64 +7,109 @@
     bottom: 0;
 }
 
-.battle-root .unity-label {
-    color: var(--c-text);
+.level-plate {
+    position: absolute;
+    left: 0;
+    top: 16px;
+    height: 58px;
+    min-width: 300px;
+    padding: 6px 40px 0 20px;
+    -unity-background-image-tint-color: var(--c-ink);
 }
 
-.top-bar {
+.screen .level-plate__name {
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+.level-plate__turn {
+    flex-direction: row;
+}
+
+.screen .level-plate__number {
+    font-size: 16px;
+    color: var(--c-text-muted);
+}
+
+.screen .level-plate__owner {
+    margin-left: 10px;
+    font-size: 16px;
+    color: var(--c-player);
+}
+
+.screen .level-plate__owner--enemy {
+    color: var(--c-enemy);
+}
+
+.level-plate__stripe {
+    position: absolute;
+    left: 0;
+    top: 74px;
+    width: 210px;
+    height: 4px;
+    -unity-background-image-tint-color: var(--c-player);
+}
+
+.screen .level-plate__stripe--enemy {
+    -unity-background-image-tint-color: var(--c-enemy);
+}
+
+.ap-holder {
     position: absolute;
     left: 0;
     right: 0;
     top: 0;
-    flex-direction: row;
-    padding: 12px;
-    background-color: var(--c-panel);
-}
-
-.top-bar__side {
-    flex-grow: 1;
-    flex-basis: 0;
-}
-
-.top-bar__side--right {
-    align-items: flex-end;
-}
-
-.top-bar__center {
     align-items: center;
 }
 
-.top-bar__title {
-    font-size: 16px;
-    -unity-font-style: bold;
+.ap {
+    width: 280px;
+    height: 66px;
+    padding-top: 8px;
+    align-items: center;
+    -unity-background-image-tint-color: var(--c-ink);
 }
 
-.battle-root .top-bar__subtitle {
-    color: var(--c-muted);
-    font-size: 12px;
+.ap__label {
+    flex-direction: row;
+    align-items: flex-end;
+    margin-top: 4px;
 }
 
-.top-bar__center .pips {
-    margin-top: 6px;
-    margin-bottom: 6px;
+.screen .ap__value {
+    font-size: 18px;
+    margin-right: 6px;
 }
 
-.top-bar__button {
-    width: 80px;
+.screen .ap__text {
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: var(--c-text-muted);
 }
 
-.banner {
+.menu-button {
     position: absolute;
-    left: 0;
     right: 0;
-    top: 140px;
-    font-size: 32px;
-    -unity-text-align: middle-center;
-    display: none;
+    top: 16px;
+    width: 110px;
+    height: 40px;
+    padding-left: 10px;
+    align-items: center;
+    justify-content: center;
+    -unity-background-image-tint-color: var(--c-ink);
 }
 
-.banner--shown {
-    display: flex;
+.screen .menu-button__text {
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.menu-button:hover {
+    -unity-background-image-tint-color: var(--c-paper);
+}
+
+.screen .menu-button:hover .menu-button__text {
+    color: var(--c-text-dark);
 }
 
 .roster {
@@ -71,12 +117,31 @@
     left: 16px;
     bottom: 16px;
     flex-direction: row;
+    align-items: flex-end;
 }
 
 .end-turn {
     position: absolute;
-    right: 16px;
+    right: 0;
     bottom: 16px;
-    width: 108px;
-    height: 40px;
+    width: 220px;
+    height: 68px;
+    padding-left: 24px;
+    align-items: center;
+    justify-content: center;
+    -unity-background-image-tint-color: var(--c-paper);
+}
+
+.end-turn:hover {
+    -unity-background-image-tint-color: var(--c-gold);
+}
+
+.end-turn:disabled {
+    opacity: 0.45;
+}
+
+.screen .end-turn__text {
+    font-size: 23px;
+    letter-spacing: 2px;
+    color: var(--c-text-dark);
 }

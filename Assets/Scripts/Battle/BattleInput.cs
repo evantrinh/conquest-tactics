@@ -34,9 +34,10 @@ public class BattleInput : MonoBehaviour
 
     void Update()
     {
+        if (Input.GetKeyDown(KeyCode.Escape)) { OnEscape(); return; }
+        if (BattleScreenView.Instance != null && BattleScreenView.Instance.IsOverlayOpen) return;
         if (state == State.Moving) return;
         if (state == State.Targeting) { UpdateTargeting(); return; }
-        if ((state == State.Selected || state == State.Inspecting) && Input.GetKeyDown(KeyCode.Escape)) { Deselect(); return; }
         if (!Input.GetMouseButtonDown(0)) return;
 
         var battle = BattleManager.Instance;
@@ -99,11 +100,15 @@ public class BattleInput : MonoBehaviour
         return true;
     }
 
-    // Called by the close button. Backs out of aiming first, then clears the selection.
-    public void Cancel()
+    // Escape backs out one step: close the pause screen, stop aiming, clear the selection, then pause
+    void OnEscape()
     {
-        if (state == State.Targeting) CancelTargeting();
+        var view = BattleScreenView.Instance;
+        if (view != null && view.IsPaused) view.Resume();
+        else if (view != null && view.IsOverlayOpen) return;
+        else if (state == State.Targeting) CancelTargeting();
         else if (state == State.Selected || state == State.Inspecting) Deselect();
+        else if (view != null) view.Pause();
     }
 
     // Called by the roster. Commandable units are selected, the rest are inspected.
@@ -150,8 +155,6 @@ public class BattleInput : MonoBehaviour
 
     void UpdateTargeting()
     {
-        if (Input.GetKeyDown(KeyCode.Escape)) { CancelTargeting(); return; }
-
         var battle = BattleManager.Instance;
         if (battle == null || battle.CurrentTeam != Team.Player) return;
         if (BattleScreenView.Instance != null && BattleScreenView.Instance.BlocksPoint(Input.mousePosition)) return;

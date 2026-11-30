@@ -4,31 +4,53 @@
     <ui:Style src="../Widgets/SkillRing/SkillRing.uss" />
     <ui:Style src="UnitCard.uss" />
     <ui:VisualElement name="unitCard" class="unit-card">
-        <ui:VisualElement class="unit-card__header">
-            <ui:Label name="portrait" class="unit-card__portrait" />
+        <c:Shape kind="Notch" slant="16" class="unit-card__header">
+            <c:Shape name="portraitShape" kind="CutRight" class="unit-card__portrait">
+                <ui:Label name="portrait" class="font-display unit-card__initial" />
+            </c:Shape>
             <ui:VisualElement>
-                <ui:Label name="unitName" class="unit-card__name" />
+                <ui:Label name="unitName" class="font-display unit-card__name" />
                 <ui:Label name="unitSubtitle" class="unit-card__subtitle" />
             </ui:VisualElement>
-        </ui:VisualElement>
-        <ui:VisualElement class="unit-card__vitals">
-            <ui:VisualElement class="unit-card__hp">
-                <c:HpBar name="hpBar" />
-            </ui:VisualElement>
-            <ui:VisualElement class="unit-card__sp">
+        </c:Shape>
+        <ui:VisualElement class="unit-card__body">
+            <ui:VisualElement class="unit-card__vitals">
+                <ui:VisualElement class="unit-card__hp">
+                    <ui:VisualElement class="unit-card__hp-number">
+                        <ui:Label name="hpValue" class="font-bold unit-card__hp-value" />
+                        <ui:Label name="hpMax" class="unit-card__hp-max" />
+                        <ui:Label text="HP" class="unit-card__hp-tag" />
+                    </ui:VisualElement>
+                    <c:HpBar name="hpBar" />
+                </ui:VisualElement>
                 <c:SkillRing name="spRing" />
-                <ui:Label text="Skill points" class="unit-card__subtitle" />
+            </ui:VisualElement>
+            <ui:VisualElement class="unit-card__stats">
+                <ui:VisualElement class="unit-card__stat">
+                    <ui:Label name="attackStat" class="font-bold unit-card__stat-value" />
+                    <ui:Label text="ATTACK" class="unit-card__stat-label" />
+                </ui:VisualElement>
+                <ui:VisualElement class="unit-card__stat">
+                    <ui:Label name="moveStat" class="font-bold unit-card__stat-value" />
+                    <ui:Label text="MOVE" class="unit-card__stat-label" />
+                </ui:VisualElement>
+                <ui:VisualElement class="unit-card__stat">
+                    <ui:Label name="rangeStat" class="font-bold unit-card__stat-value" />
+                    <ui:Label text="RANGE" class="unit-card__stat-label" />
+                </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement class="unit-card__stats">
-            <ui:Label name="attackStat" class="unit-card__stat" />
-            <ui:Label name="moveStat" class="unit-card__stat" />
-            <ui:Label name="rangeStat" class="unit-card__stat" />
-        </ui:VisualElement>
-        <ui:Label name="statusLabel" class="unit-card__subtitle" />
-        <ui:VisualElement name="skillBlock" class="unit-card__skill">
-            <ui:Label name="skillName" class="unit-card__skill-name" />
-            <ui:Label name="skillDescription" />
-        </ui:VisualElement>
+        <c:Shape name="skillBlock" kind="CutRight" class="unit-card__skill">
+            <ui:VisualElement class="unit-card__skill-head">
+                <ui:Label name="skillName" class="font-display unit-card__skill-name" />
+                <c:Shape kind="Slant" slant="6" class="tag tag--sp">
+                    <ui:Label name="skillSp" class="font-bold tag__text" />
+                </c:Shape>
+                <c:Shape name="apTag" kind="Slant" slant="6" class="tag tag--ap">
+                    <ui:Label name="skillAp" class="font-bold tag__text" />
+                </c:Shape>
+            </ui:VisualElement>
+            <ui:Label name="skillDescription" class="unit-card__skill-description" />
+        </c:Shape>
     </ui:VisualElement>
 </ui:UXML>

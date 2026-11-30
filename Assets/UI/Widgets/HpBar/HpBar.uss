@@ -1,22 +1,31 @@
-.hp-bar {
-    flex-direction: row;
-    align-items: center;
+.hp-bar__track {
+    height: 12px;
+    -unity-background-image-tint-color: var(--c-ink-2);
 }
 
-.hp-bar__track {
-    flex-grow: 1;
-    height: 12px;
-    background-color: var(--c-track);
+.hp-bar__ghost,
+.hp-bar__fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+}
+
+.hp-bar__ghost {
+    -unity-background-image-tint-color: var(--c-paper);
+    transition-property: width;
+    transition-duration: 0.45s;
+    transition-delay: 0.35s;
 }
 
 .hp-bar__fill {
-    height: 100%;
-    background-color: var(--c-fill);
+    -unity-background-image-tint-color: var(--c-hp);
 }
 
-.hp-bar__text {
-    width: 64px;
-    margin-left: 8px;
-    color: var(--c-text);
-    -unity-text-align: middle-right;
+.hp-bar--low .hp-bar__fill {
+    -unity-background-image-tint-color: var(--c-hp-low);
+}
+
+.hp-bar--enemy .hp-bar__fill {
+    -unity-background-image-tint-color: var(--c-enemy);
 }

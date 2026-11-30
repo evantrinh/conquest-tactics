@@ -1,9 +1,11 @@
+using System;
+using ContourUI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 // The menu pages, built from the GameCatalog at runtime. Editing a CampaignData or LevelData asset
-// changes the menu. Choosing a level fills in GameSession and loads the battle scene.
+// changes the menu. Levels show their best stars. Choosing a level fills in GameSession and loads the battle scene.
 [RequireComponent(typeof(UIDocument))]
 public class MenuView : MonoBehaviour
 {
@@ -11,8 +13,10 @@ public class MenuView : MonoBehaviour
     public string gameTitle = "Contour Tactics";
     public string battleSceneName = "Battle";
 
-    VisualElement homePage, campaignPage, levelPage, campaignList, levelList;
-    Label campaignDescription;
+    static readonly string[] Numerals = { "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X" };
+
+    VisualElement homePage, campaignPage, levelPage, homeList, campaignList, levelList, feature, featureStars;
+    Label levelHeading, featureNumber, featureName, featureText;
     CampaignData chosen;
 
     // The hook for unlock progress later. Everything is open for now.
@@ -21,20 +25,31 @@ public class MenuView : MonoBehaviour
     void OnEnable()
     {
         var root = GetComponent<UIDocument>().rootVisualElement;
-        root.Q<Label>("title").text = gameTitle;
+        root.Q<Label>("title").text = gameTitle.ToUpperInvariant().Replace(' ', '\n');
         homePage = root.Q<VisualElement>("homePage");
         campaignPage = root.Q<VisualElement>("campaignPage");
         levelPage = root.Q<VisualElement>("levelPage");
+        homeList = root.Q<VisualElement>("homeList");
         campaignList = root.Q<VisualElement>("campaignList");
         levelList = root.Q<VisualElement>("levelList");
-        campaignDescription = root.Q<Label>("campaignDescription");
+        levelHeading = root.Q<Label>("levelHeading");
+        feature = root.Q<VisualElement>("feature");
+        featureStars = root.Q<VisualElement>("featureStars");
+        featureNumber = root.Q<Label>("featureNumber");
+        featureName = root.Q<Label>("featureName");
+        featureText = root.Q<Label>("featureText");
 
-        root.Q<Button>("playButton").clicked += ShowCampaigns;
-        root.Q<Button>("quitButton").clicked += Quit;
-        root.Q<Button>("campaignBack").clicked += ShowHome;
-        root.Q<Button>("levelBack").clicked += ShowCampaigns;
+        Time.timeScale = 1f;
 
-        ShowHome();
+        homeList.Clear();
+        homeList.Add(Item(null, "PLAY", ShowCampaigns));
+        homeList.Add(Item(null, "QUIT", Quit));
+
+        // Coming back from a battle to pick another level
+        if (GameSession.openLevelSelect && GameSession.selectedCampaign != null) ShowLevels(GameSession.selectedCampaign);
+        else if (GameSession.openLevelSelect) ShowCampaigns();
+        else ShowHome();
+        GameSession.openLevelSelect = false;
     }
 
     void Show(VisualElement page)
@@ -42,6 +57,7 @@ public class MenuView : MonoBehaviour
         homePage.EnableInClassList("hidden", page != homePage);
         campaignPage.EnableInClassList("hidden", page != campaignPage);
         levelPage.EnableInClassList("hidden", page != levelPage);
+        feature.EnableInClassList("hidden", page != levelPage);
     }
 
     void ShowHome() => Show(homePage);
@@ -52,25 +68,25 @@ public class MenuView : MonoBehaviour
         if (catalog == null || catalog.campaigns == null || catalog.campaigns.Length == 0)
             campaignList.Add(new Label("The GameCatalog is empty or not assigned."));
         else
-            foreach (var c in catalog.campaigns)
+            for (int i = 0; i < catalog.campaigns.Length; i++)
             {
-                if (c == null) continue;
-                var campaign = c;
-                var button = new Button(() => ShowLevels(campaign))
-                {
-                    text = string.IsNullOrEmpty(c.campaignName) ? c.name : c.campaignName
-                };
-                campaignList.Add(button);
+                var campaign = catalog.campaigns[i];
+                if (campaign == null) continue;
+                campaignList.Add(Item(Numeral(i), CampaignName(campaign), () => ShowLevels(campaign)));
             }
+        campaignList.Add(Back(ShowHome));
         Show(campaignPage);
     }
 
     void ShowLevels(CampaignData campaign)
     {
         chosen = campaign;
-        campaignDescription.text = campaign.description;
+        levelHeading.text = CampaignName(campaign).ToUpperInvariant();
         levelList.Clear();
+        Show(levelPage);
+        feature.AddToClassList("hidden");
 
+        bool featured = false;
         if (campaign.levels == null || campaign.levels.Length == 0)
             levelList.Add(new Label("This campaign has no levels yet."));
         else
@@ -79,15 +95,73 @@ public class MenuView : MonoBehaviour
                 var level = campaign.levels[i];
                 if (level == null) continue;
 
-                var button = new Button(() => StartLevel(level))
-                {
-                    text = (i + 1) + ".  " + (string.IsNullOrEmpty(level.levelName) ? level.name : level.levelName)
-                };
-                button.SetEnabled(IsUnlocked(campaign, i));
-                levelList.Add(button);
+                int index = i;
+                var item = Item(Numeral(i), LevelName(level), () => StartLevel(level));
+                var stars = new VisualElement();
+                stars.AddToClassList("menu-item__stars");
+                AddStars(stars, LevelScore.Best(level));
+                item.Add(stars);
+                item.RegisterCallback<PointerEnterEvent>(_ => Feature(index, level));
+                item.SetEnabled(IsUnlocked(campaign, i));
+                levelList.Add(item);
+
+                if (!featured) { Feature(index, level); featured = true; }
             }
-        Show(levelPage);
+        levelList.Add(Back(ShowCampaigns));
     }
+
+    // The large panel on the right for the level under the cursor
+    void Feature(int index, LevelData level)
+    {
+        int best = LevelScore.Best(level);
+        featureNumber.text = Numeral(index);
+        featureName.text = LevelName(level);
+        featureText.text = best == 0 ? "Not cleared yet." : best == LevelScore.MaxStars
+            ? "Cleared with every star." : "Best score " + best + " of " + LevelScore.MaxStars + ".";
+        featureStars.Clear();
+        AddStars(featureStars, best);
+        feature.RemoveFromClassList("hidden");
+    }
+
+    static void AddStars(VisualElement row, int earned)
+    {
+        for (int i = 0; i < LevelScore.MaxStars; i++)
+        {
+            var star = new Shape(ShapeKind.Star, "star");
+            star.EnableInClassList("star--on", i < earned);
+            star.pickingMode = PickingMode.Ignore;
+            row.Add(star);
+        }
+    }
+
+    static Shape Item(string number, string name, Action onClick)
+    {
+        var item = new Shape(ShapeKind.CutRight, "menu-item");
+        if (number != null)
+        {
+            var numeral = new Label(number) { pickingMode = PickingMode.Ignore };
+            numeral.AddToClassList("font-display");
+            numeral.AddToClassList("menu-item__number");
+            item.Add(numeral);
+        }
+        var label = new Label(name) { pickingMode = PickingMode.Ignore };
+        label.AddToClassList("font-display");
+        label.AddToClassList("menu-item__name");
+        item.Add(label);
+        item.AddManipulator(new Clickable(onClick));
+        return item;
+    }
+
+    static Shape Back(Action onClick)
+    {
+        var item = Item(null, "BACK", onClick);
+        item.AddToClassList("menu-item--back");
+        return item;
+    }
+
+    static string Numeral(int index) => index < Numerals.Length ? Numerals[index] : (index + 1).ToString();
+    static string CampaignName(CampaignData c) => string.IsNullOrEmpty(c.campaignName) ? c.name : c.campaignName;
+    static string LevelName(LevelData l) => string.IsNullOrEmpty(l.levelName) ? l.name : l.levelName;
 
     void StartLevel(LevelData level)
     {

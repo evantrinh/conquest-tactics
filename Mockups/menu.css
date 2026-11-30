@@ -1,0 +1,87 @@
+/* Menu screen. Maps to UI/Menu. */
+
+.stage { background: var(--c-paper); color: var(--c-text-dark); }
+
+/* A level display can go here later. Everything else sits on top of it. */
+.menu-backdrop { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background: var(--c-paper); }
+
+.menu-side {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 640px;
+    height: 720px;
+    background: var(--c-ink);
+    color: var(--c-text);
+    clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%);
+}
+.menu-stripe {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 664px;
+    height: 720px;
+    background: var(--c-enemy);
+    clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%);
+}
+
+.menu-title {
+    position: absolute;
+    left: 64px;
+    top: 74px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 60px;
+    line-height: 1;
+    letter-spacing: 4px;
+}
+
+.menu-page { position: absolute; left: 64px; top: 252px; width: 400px; }
+.menu-heading { margin-bottom: 14px; font-size: 16px; letter-spacing: 3px; color: var(--c-text-muted); }
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 54px;
+    margin-bottom: 8px;
+    padding-left: 18px;
+    background: var(--c-ink-2);
+    text-align: left;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 21px;
+    letter-spacing: 2px;
+}
+.menu-item b { width: 44px; color: var(--c-gold); font-weight: 700; }
+.menu-item:hover { background: var(--c-paper); color: var(--c-text-dark); padding-left: 30px; }
+.menu-item:hover b { color: var(--c-enemy); }
+.menu-item__name { flex: 1; }
+.menu-item__stars { margin-right: 26px; white-space: nowrap; }
+.menu-item__stars .star { width: 15px; height: 15px; margin-right: 2px; }
+.menu-item:hover .star { background: var(--c-paper-2); }
+.menu-item:hover .star--on { background: var(--c-gold); }
+.menu-feature__stars { margin-top: 12px; }
+.menu-feature__stars .star { width: 34px; height: 34px; margin: 0 0 0 6px; background: var(--c-paper-2); }
+.menu-feature__stars .star--on { background: var(--c-gold); }
+.menu-item--back {
+    width: 160px;
+    height: 40px;
+    margin-top: 18px;
+    background: transparent;
+    border: 2px solid var(--c-ink-2);
+    font-size: 15px;
+}
+
+/* The right side: the selected campaign or level, large */
+.menu-feature { position: absolute; right: 64px; bottom: 64px; width: 440px; text-align: right; }
+.menu-feature__number {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 150px;
+    line-height: 1;
+    color: var(--c-paper-2);
+}
+.menu-feature__name { font-family: var(--font-display); font-weight: 700; font-size: 34px; }
+.menu-feature__rule { width: 220px; height: 5px; margin: 10px 0 10px auto; background: var(--c-ink); }
+.menu-feature__text { font-size: 20px; color: var(--c-text-dark-muted); }

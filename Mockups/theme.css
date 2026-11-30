@@ -1,0 +1,150 @@
+/* Shared tokens and shapes. This file maps to Assets/UI/Shared/Theme.uss. */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Barlow+Condensed:wght@500;700&display=swap');
+
+:root {
+    /* surfaces */
+    --c-ink: #17161b;
+    --c-ink-2: #2a2830;
+    --c-paper: #ede6d3;
+    --c-paper-2: #d6ccb2;
+
+    /* text */
+    --c-text: #f4efe2;
+    --c-text-muted: #9c968a;
+    --c-text-dark: #1b1a1f;
+    --c-text-dark-muted: #6b6455;
+
+    /* meaning */
+    --c-player: #2f6fb4;
+    --c-enemy: #b5382f;
+    --c-gold: #dba53a;
+    --c-hp: #74b35a;
+    --c-hp-low: #d9762e;
+    --c-sp: #3fa6a0;
+    --c-heal: #7fe08a;
+
+    /* type */
+    --font-display: 'Cinzel', 'Times New Roman', serif;
+    --font-ui: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+
+    /* the one slant used everywhere */
+    --slant: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    overflow-x: hidden;
+    background: #0b0b0d;
+    color: var(--c-text);
+    font-family: var(--font-ui);
+    font-weight: 500;
+}
+
+/* The stage is the 1280 x 720 reference resolution of PanelSettings. */
+.stage {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #4c5560;
+    transform-origin: top left;
+    user-select: none;
+}
+
+.row { display: flex; flex-direction: row; align-items: center; }
+.col { display: flex; flex-direction: column; }
+.grow { flex: 1; }
+.hidden { display: none !important; }
+
+/* Shapes. Each is a polygon, drawn in Unity by one Painter2D element. */
+.shape-slant {          /* leans right on both ends */
+    clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+}
+.shape-cut-right {      /* flat left, diagonal right */
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+}
+.shape-cut-left {       /* diagonal left, flat right */
+    clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+}
+.shape-torn {           /* jagged right edge, for name plates */
+    clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 22%, calc(100% - 2px) 38%,
+                       calc(100% - 18px) 62%, calc(100% - 8px) 78%, calc(100% - 20px) 100%, 0 100%);
+}
+.shape-notch {          /* one clipped corner */
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+.shape-diamond {
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+/* HP bar. Maps to Widgets/HpBar. */
+.hp-bar__track {
+    position: relative;
+    height: 12px;
+    background: var(--c-ink-2);
+    transform: skewX(-22deg);
+}
+.hp-bar__ghost,
+.hp-bar__fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+}
+.hp-bar__ghost { background: var(--c-paper); }
+.hp-bar__fill { background: var(--c-hp); }
+.hp-bar--low .hp-bar__fill { background: var(--c-hp-low); }
+.hp-bar--enemy .hp-bar__fill { background: var(--c-enemy); }
+
+/* Floating numbers. In Unity these replace the TextMesh in AttackFeedback. */
+.float-number {
+    position: absolute;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 34px;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--c-paper);
+    text-shadow: 1px 0 var(--c-ink), -1px 0 var(--c-ink), 0 1px var(--c-ink), 0 -1px var(--c-ink), 2px 3px 0 var(--c-ink);
+    pointer-events: none;
+}
+.float-number--damage { color: #fff4e0; }
+.float-number--heal { color: var(--c-heal); }
+.float-number--ap { color: var(--c-gold); font-size: 26px; }
+
+/* Stars. Maps to Widgets/Stars. */
+.star {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    margin-right: 3px;
+    background: var(--c-ink-2);
+    clip-path: polygon(50% 0, 62% 35%, 98% 35%, 69% 57%, 79% 92%, 50% 71%, 21% 92%, 31% 57%, 2% 35%, 38% 35%);
+}
+.star--on { background: var(--c-gold); }
+
+/* Controls under the stage. Not part of the game. */
+.mock-controls {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 10px;
+    font: 500 15px var(--font-ui);
+}
+.mock-controls button,
+.mock-controls a {
+    margin: 0 8px 8px 0;
+    padding: 6px 12px;
+    background: var(--c-ink-2);
+    color: var(--c-text);
+    text-decoration: none;
+}
+.mock-controls button.on { background: var(--c-paper); color: var(--c-text-dark); }

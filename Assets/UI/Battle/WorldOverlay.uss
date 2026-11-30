@@ -1,0 +1,54 @@
+/* Things drawn over the board: unit bars and floating numbers */
+.world-layer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.overhead {
+    position: absolute;
+    width: 48px;
+    translate: -50% -100%;
+}
+
+.overhead .hp-bar__track {
+    height: 7px;
+}
+
+.overhead__sp {
+    flex-direction: row;
+    margin-top: 2px;
+}
+
+.overhead__tick {
+    width: 6px;
+    height: 3px;
+    margin-right: 2px;
+    -unity-background-image-tint-color: var(--c-ink);
+}
+
+.screen .overhead__tick--on {
+    -unity-background-image-tint-color: var(--c-sp);
+}
+
+.screen .float-number {
+    position: absolute;
+    translate: -50% -100%;
+    font-size: 34px;
+    white-space: nowrap;
+    color: rgb(255, 244, 224);
+    text-shadow: 2px 3px 0 var(--c-ink);
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: var(--c-ink);
+}
+
+.screen .float-number--heal {
+    color: var(--c-heal);
+}
+
+.screen .float-number--ap {
+    font-size: 26px;
+    color: var(--c-gold);
+}

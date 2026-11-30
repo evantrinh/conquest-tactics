@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contour Tactics battle screen</title>
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="battle.css">
+</head>
+<body>
+<div class="stage" id="stage">
+    <svg class="board" id="board" width="1280" height="720"></svg>
+    <div id="tokens"></div>
+
+    <!-- top bar -->
+    <div class="level-plate shape-torn">
+        <div class="level-plate__name">Sniper Ridge</div>
+        <div class="level-plate__turn">Turn 3<b id="turnOwner">Your turn</b></div>
+    </div>
+    <div class="level-plate__stripe shape-slant"></div>
+
+    <div class="ap col">
+        <div class="ap__pips">
+            <i class="ap__pip ap__pip--filled"></i><i class="ap__pip ap__pip--filled"></i>
+            <i class="ap__pip"></i>
+        </div>
+        <div class="ap__label"><b>2 / 3</b> ACTION POINTS</div>
+    </div>
+
+    <button class="menu-button shape-cut-left" id="menuButton">MENU</button>
+
+    <!-- unit card -->
+    <div class="unit-card" id="card">
+        <div class="unit-card__header row shape-notch">
+            <div class="unit-card__portrait shape-cut-right" id="cardInitial">G</div>
+            <div class="col">
+                <div class="unit-card__name" id="cardName">Guardian</div>
+                <div class="unit-card__subtitle" id="cardSubtitle">PLAYER / READY</div>
+            </div>
+        </div>
+        <div class="unit-card__body">
+            <div class="unit-card__vitals">
+                <div class="unit-card__hp">
+                    <div class="unit-card__hp-number"><b id="cardHp">168</b><span id="cardMaxHp">/ 240</span><em>HP</em></div>
+                    <div class="hp-bar" id="cardHpBar">
+                        <div class="hp-bar__track">
+                            <div class="hp-bar__ghost" style="width:82%"></div>
+                            <div class="hp-bar__fill" style="width:70%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-ring" id="ring"></div>
+            </div>
+            <div class="unit-card__stats">
+                <div class="unit-card__stat"><b id="cardAttack">45</b><span>ATTACK</span></div>
+                <div class="unit-card__stat"><b>3</b><span>MOVE</span></div>
+                <div class="unit-card__stat"><b id="cardRange">1</b><span>RANGE</span></div>
+            </div>
+        </div>
+        <div class="unit-card__skill shape-cut-right">
+            <div class="unit-card__skill-head">
+                <div class="unit-card__skill-name" id="skillName">Sweep</div>
+                <div class="tag tag--sp shape-slant">3 SP</div>
+                <div class="tag tag--ap shape-slant">1 AP</div>
+            </div>
+            <div class="unit-card__skill-description" id="skillText">Hits every enemy in the 8 tiles around the caster.</div>
+        </div>
+    </div>
+
+    <!-- action fan, anchored to the selected unit by board.js -->
+    <div class="fan" id="fan">
+        <button class="fan__button fan__skill shape-diamond" id="skillButton">Sweep<small>1 AP</small></button>
+        <button class="fan__button fan__wait shape-diamond">Wait</button>
+    </div>
+
+    <!-- floating numbers -->
+    <div class="float-number float-number--damage" id="n1">77</div>
+    <div class="float-number float-number--heal" id="n2">+40</div>
+    <div class="float-number float-number--ap" id="n3">+2 AP</div>
+
+    <!-- roster -->
+    <div class="roster">
+        <div class="unit-chip unit-chip--selected shape-slant">
+            <div class="unit-chip__band"></div><div class="unit-chip__portrait">G</div><div class="unit-chip__ready"></div>
+            <div class="unit-chip__hp hp-bar"><div class="hp-bar__track"><div class="hp-bar__fill" style="width:70%"></div></div></div>
+        </div>
+        <div class="unit-chip shape-slant">
+            <div class="unit-chip__band"></div><div class="unit-chip__portrait">R</div><div class="unit-chip__ready"></div>
+            <div class="unit-chip__hp hp-bar"><div class="hp-bar__track"><div class="hp-bar__fill" style="width:100%"></div></div></div>
+        </div>
+        <div class="unit-chip shape-slant">
+            <div class="unit-chip__band"></div><div class="unit-chip__portrait">C</div><div class="unit-chip__ready"></div>
+            <div class="unit-chip__hp hp-bar hp-bar--low"><div class="hp-bar__track"><div class="hp-bar__fill" style="width:24%"></div></div></div>
+        </div>
+        <div class="unit-chip unit-chip--done shape-slant">
+            <div class="unit-chip__band"></div><div class="unit-chip__portrait">H</div>
+            <div class="unit-chip__hp hp-bar"><div class="hp-bar__track"><div class="hp-bar__fill" style="width:85%"></div></div></div>
+        </div>
+    </div>
+
+    <button class="end-turn">END TURN</button>
+
+    <div class="overlay hidden" id="overlay">
+        <div class="overlay__dim"></div>
+        <div class="banner">
+            <div class="banner__title" id="bannerTitle">VICTORY</div>
+            <div class="banner__sub">SNIPER RIDGE</div>
+        </div>
+        <div class="score" id="score">
+            <div class="score__item score__item--earned"><i class="star star--on"></i><span class="score__label">VICTORY</span></div>
+            <div class="score__item score__item--earned"><i class="star star--on"></i><span class="score__label">NO ALLY LOST</span></div>
+            <div class="score__item"><i class="star"></i><span class="score__label">WITHIN 8 TURNS</span></div>
+        </div>
+        <div class="actions" id="actions"></div>
+    </div>
+</div>
+
+<div class="mock-controls">
+    <button data-state="ally" class="on">Ally selected</button>
+    <button data-state="enemy">Enemy inspected</button>
+    <button data-state="aim">Aiming a skill</button>
+    <button data-state="pause">Paused</button>
+    <button data-state="victory">Victory</button>
+    <button data-state="defeat">Defeat</button>
+    <button id="toggleNumbers" class="on">Floating numbers</button>
+    <a href="menu.html">Menu screens</a>
+</div>
+
+<script src="board.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contour Tactics menu</title>
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="menu.css">
+</head>
+<body>
+<div class="stage" id="stage">
+    <div class="menu-backdrop"></div>
+    <div class="menu-stripe"></div>
+    <div class="menu-side"></div>
+    <div class="menu-title" style="color:var(--c-text)">CONTOUR<br>TACTICS</div>
+
+    <div class="menu-page" id="home" style="color:var(--c-text)">
+        <button class="menu-item shape-cut-right" data-page="campaigns">PLAY</button>
+        <button class="menu-item shape-cut-right">QUIT</button>
+    </div>
+
+    <div class="menu-page hidden" id="campaigns" style="color:var(--c-text)">
+        <div class="menu-heading">CHOOSE A CAMPAIGN</div>
+        <button class="menu-item shape-cut-right" data-page="levels"><b>I</b>Test Campaign</button>
+        <button class="menu-item shape-cut-right" data-page="levels"><b>II</b>Skill Test</button>
+        <button class="menu-item menu-item--back" data-page="home">BACK</button>
+    </div>
+
+    <div class="menu-page hidden" id="levels" style="color:var(--c-text)">
+        <div class="menu-heading">SKILL TEST</div>
+        <button class="menu-item shape-cut-right" data-feature="I|Skill Showcase|Cleared with every star.|3"><b>I</b><span class="menu-item__name">Skill Showcase</span><span class="menu-item__stars"><i class="star star--on"></i><i class="star star--on"></i><i class="star star--on"></i></span></button>
+        <button class="menu-item shape-cut-right" data-feature="II|Sniper Ridge|Best score 1 of 3.|1"><b>II</b><span class="menu-item__name">Sniper Ridge</span><span class="menu-item__stars"><i class="star star--on"></i><i class="star"></i><i class="star"></i></span></button>
+        <button class="menu-item shape-cut-right" data-feature="III|Crossfire|Not cleared yet.|0"><b>III</b><span class="menu-item__name">Crossfire</span><span class="menu-item__stars"><i class="star"></i><i class="star"></i><i class="star"></i></span></button>
+        <button class="menu-item menu-item--back" data-page="campaigns">BACK</button>
+    </div>
+
+    <div class="menu-feature hidden" id="feature">
+        <div class="menu-feature__number" id="featureNumber">I</div>
+        <div class="menu-feature__name" id="featureName">Skill Showcase</div>
+        <div class="menu-feature__rule shape-slant"></div>
+        <div class="menu-feature__text" id="featureText">Cleared with every star.</div>
+        <div class="menu-feature__stars" id="featureStars"><i class="star star--on"></i><i class="star star--on"></i><i class="star star--on"></i></div>
+    </div>
+</div>
+
+<div class="mock-controls">
+    <a href="battle.html">Battle screen</a>
+</div>
+
+<script>
+    // Page switching, the same three pages MenuView shows
+    function show(page) {
+        ['home', 'campaigns', 'levels'].forEach(function (id) {
+            document.getElementById(id).classList.toggle('hidden', id !== page);
+        });
+        document.getElementById('feature').classList.toggle('hidden', page !== 'levels');
+    }
+    document.querySelectorAll('[data-page]').forEach(function (b) {
+        b.addEventListener('click', function () { show(b.dataset.page); });
+    });
+    document.querySelectorAll('[data-feature]').forEach(function (b) {
+        b.addEventListener('mouseenter', function () {
+            var parts = b.dataset.feature.split('|');
+            document.getElementById('featureNumber').textContent = parts[0];
+            document.getElementById('featureName').textContent = parts[1];
+            document.getElementById('featureText').textContent = parts[2];
+            document.querySelectorAll('#featureStars .star').forEach(function (star, i) {
+                star.classList.toggle('star--on', i < Number(parts[3]));
+            });
+        });
+    });
+    function fit() {
+        var scale = Math.min(1, document.documentElement.clientWidth / 1280);
+        var stage = document.getElementById('stage');
+        stage.style.transform = 'scale(' + scale + ')';
+        stage.style.marginBottom = (720 * scale - 720) + 'px';
+    }
+    window.addEventListener('resize', fit);
+    show(location.hash.slice(1) || 'home');
+    fit();
+</script>
+</body>
+</html>

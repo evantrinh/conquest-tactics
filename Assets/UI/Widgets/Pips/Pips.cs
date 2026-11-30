@@ -2,7 +2,7 @@ using UnityEngine.UIElements;
 
 namespace ContourUI
 {
-    // A row of small boxes, some filled. Use it for action points or skill points:
+    // A row of slanted pips, some filled. Use it for action points:
     // <c:Pips total="6" filled="3" />.
     [UxmlElement]
     public partial class Pips : VisualElement
@@ -39,12 +39,7 @@ namespace ContourUI
 
         void Refresh()
         {
-            while (childCount < totalValue)
-            {
-                var pip = new VisualElement();
-                pip.AddToClassList("pips__pip");
-                Add(pip);
-            }
+            while (childCount < totalValue) Add(new Shape(ShapeKind.Slant, "pips__pip", 7f));
             while (childCount > totalValue) RemoveAt(childCount - 1);
 
             for (int i = 0; i < childCount; i++)
