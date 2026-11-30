@@ -2754,9 +2754,12 @@ GameObject:
   - component: {fileID: 677714468}
   - component: {fileID: 677714467}
   - component: {fileID: 677714472}
-  - component: {fileID: 677714471}
   - component: {fileID: 677714473}
   - component: {fileID: 677714474}
+  - component: {fileID: 677714477}
+  - component: {fileID: 677714476}
+  - component: {fileID: 677714475}
+  - component: {fileID: 677714478}
   m_Layer: 0
   m_Name: BattleSystems
   m_TagString: Untagged
@@ -2824,6 +2827,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BattleManager
   autoSkipEnemyTurn: 1
   enemyTurnDelay: 1
+  deathDuration: 1.5
 --- !u!114 &677714470
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2837,21 +2841,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BattleInput
   moveDuration: 0.35
-  lungeDuration: 0.25
+  lungeDuration: 0.35
   lungeDistance: 0.4
---- !u!114 &677714471
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 677714465}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45081b4dccf4789459523429b6b6a3a6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BattleHUD
-  menuSceneName: Menu
 --- !u!114 &677714472
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2880,6 +2871,9 @@ MonoBehaviour:
   flashTime: 0.15
   numberTime: 0.8
   numberRise: 1
+  damageColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  healColor: {r: 0.4, g: 1, b: 0.5, a: 1}
+  actionPointColor: {r: 1, g: 0.85, b: 0.2, a: 1}
 --- !u!114 &677714474
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2892,8 +2886,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34c73b2747178cd40ba9d9aa8c1fcd2f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTurnRunner
-  moveDuration: 0.35
-  lungeDuration: 0.25
+  moveDuration: 0.45
+  lungeDuration: 2
   lungeDistance: 0.4
   pause: 0.4
 --- !u!1 &991027013
