@@ -4,6 +4,7 @@ public class GridManager : MonoBehaviour, IGrid
 {
     public static GridManager Instance { get; private set; }
 
+    public GameObject mainDirectionalLight;
     public LevelData level;
     public TileSet tileSet;
     public float heightStep = 0.5f;
@@ -39,6 +40,11 @@ public class GridManager : MonoBehaviour, IGrid
         }
 
         Clear();
+
+        rotateLight();
+        adjustFog();
+        spawnPlane();
+        applyWeather();
 
         var container = new GameObject(ContainerName);
         container.transform.SetParent(transform, false);
@@ -83,6 +89,88 @@ public class GridManager : MonoBehaviour, IGrid
             r.SetPropertyBlock(block);
     }
 
+    void spawnPlane()
+    {
+        GameObject plane = GameObject.CreatePrimitive(PrimitiveType.Plane);
+
+        plane.name = "BackgroundPlane";
+
+        // Parent it to GridManager.
+        plane.transform.SetParent(transform, false);
+
+        // Center it underneath the map.
+        plane.transform.localPosition = new Vector3(
+            (level.width - 1) / 2f,
+            -1.0f,
+            (level.depth - 1) / 2f
+        );
+
+        // Unity's default plane is 10x10 units.
+        plane.transform.localScale = new Vector3(
+            level.width * 5f / 10f,
+            1f,
+            level.depth * 5f / 10f
+        );
+
+        // Apply the level's plane color.
+        Renderer renderer = plane.GetComponent<Renderer>();
+        renderer.material.color = level.planeColor;
+    }
+
+    void rotateLight()
+    {
+        if (this.mainDirectionalLight != null)
+        {
+            this.mainDirectionalLight.transform.rotation = Quaternion.Euler(level.lightRotation.x, level.lightRotation.y, 0f);
+        }
+    }
+
+    void adjustFog()
+    {
+        RenderSettings.fog = level.toggleFog;
+
+        if (level.toggleFog)
+        {
+            RenderSettings.fogMode = FogMode.Exponential;
+            RenderSettings.fogDensity = level.fogDensity;
+            RenderSettings.fogColor = level.fogTint;
+        }
+    }
+
+    void applyWeather()
+    {
+        if (level.weatherEffect == null) return;
+
+        GameObject weather = Instantiate(level.weatherEffect, transform);
+        weather.name = "WeatherEffect";
+        ParticleSystem ps = weather.GetComponent<ParticleSystem>();
+
+        if (ps == null) ps = weather.GetComponentInChildren<ParticleSystem>();
+        if (ps == null)
+        {
+            Debug.LogWarning("Weather prefab has no Particle System component.");
+            return;
+        }
+
+        ParticleSystem.ShapeModule shape = ps.shape;
+
+        shape.position = new Vector3(
+            level.weatherPos.x,
+            level.weatherPos.y,
+            level.weatherPos.z
+        );
+
+        shape.rotation = level.weatherRotation;
+
+        shape.scale = new Vector3(
+            level.weatherScale.x,
+            level.weatherScale.y,
+            1f
+        );
+        
+        ps.Play(true);
+    }
+
     void Clear()
     {
         var old = transform.Find(ContainerName);
@@ -105,8 +193,7 @@ public class GridManager : MonoBehaviour, IGrid
     }
 
     // The point on the top surface of a tile
-    public Vector3 TileToWorld(Vector2Int p) =>
-        transform.position + new Vector3(p.x, (GetHeight(p) + 1) * heightStep, p.y);
+    public Vector3 TileToWorld(Vector2Int p) => transform.position + new Vector3(p.x, (GetHeight(p) + 1) * heightStep, p.y);
 
     // Shows spawn markers in the Scene view: blue = player, red = enemy
     void OnDrawGizmos()

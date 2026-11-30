@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Text;
 using UnityEngine;
 
@@ -20,9 +21,26 @@ public class LevelData : ScriptableObject
     [Tooltip("One row per line, cells separated by spaces. Each cell is a type letter plus a height digit, for example g1 or w0. w0 is a water tile type with a height of 0 or the lowest height possible for any tile. g1 is a grass tile type with a height of 1 that is a level higher than 0, and so on so forth. The first line is y = 0.")]
     [TextArea(8, 16)] public string layout;
 
+    [Header("Drag and drop the main directional light (the only one) to be able to alter day and night.")]
+    [Tooltip("Just adjust the rotational degree of the light in order to simulate times of day, whether its day, night, dawn, or twilight. X-axis changes the amount of light hitting the environment and Y-axis changes direction of where the light is coming from.")]
+    public Vector2 lightRotation = new Vector2(90f, 0f);
+
     [Header("Drop in any weather prefabs for the specific map")]
     [Tooltip("The weather should align with the theme of the map and based on what types of tiles it has, or go wild. It can also be left out null with no weather at all.")]
     public GameObject weatherEffect = null;
+    public Vector3 weatherPos = new Vector3(0f, 0f, 0f);
+    public Vector3 weatherRotation = new Vector3(0f, 0f, 0f);
+    public Vector2 weatherScale = new Vector2(1f, 1f);
+
+    [Header("Toggle the fog and edit its density and tint")]
+    [Tooltip("Choose when including a weather to add climatic realism. Density and tint of the fog should match the type of weather, such as gray downcast for torrential downpour or yellowish-orange for sandstorms.")]
+    public bool toggleFog = false;
+    public float fogDensity = 0.0f;
+    public UnityEngine.Color fogTint = UnityEngine.Color.white;
+
+    [Header("Change color of 3D plane that covers the bottom of the map that covers entire camera view.")]
+    [Tooltip("Match 3D plane to fit the theme of its map.")]
+    public UnityEngine.Color planeColor = UnityEngine.Color.white;
 
     [Header("Add and layout the specific army units on the map")]
     [Tooltip("Either add or delete a unit to be spawned. Each spawned unit intended to be played on the map must have a model dragged into it, x-y coordinate position on the map not exceeding its boundaries, and a drop down to put it in the player or enemy side.")]
