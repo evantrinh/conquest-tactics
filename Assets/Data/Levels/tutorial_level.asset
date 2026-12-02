@@ -28,10 +28,14 @@ MonoBehaviour:
     #1 #0 #0 #0 #0 #0 #1'
   lightRotation: {x: 90, y: 0}
   weatherEffect: {fileID: 0}
-  weatherEffectType: 0
   weatherPos: {x: 0, y: 0, z: 0}
   weatherRotation: {x: 0, y: 0, z: 0}
   weatherScale: {x: 1, y: 1}
+  weatherEffectType: 1
+  HPMultiplier: 0.1
+  attackMultiplier: 1
+  movementRangeMultiplier: 1
+  attackRangeMultiplier: 1
   toggleFog: 0
   fogDensity: 0
   fogTint: {r: 1, g: 1, b: 1, a: 1}

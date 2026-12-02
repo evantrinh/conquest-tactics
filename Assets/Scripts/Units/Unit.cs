@@ -9,6 +9,6 @@ public class Unit : MonoBehaviour
 
     void Start()
     {
-        if (data != null) currentHP = data.maxHP;  // the asset is a template, so copy the value
+        if (data != null) currentHP = UnitStats.MaxHP(this);  // Now copies HP plus multiplication from UnitStats.cs
     }
 }
