@@ -78,6 +78,7 @@ MonoBehaviour:
     d0 d0 d0 d0 d0 s0 s1 s1 s1 s1 s2 s2 s5 s5 s5 s5 s5 #9 s5 s5 s5 s5 s5 s5 s5'
   lightRotation: {x: 45, y: 80}
   weatherEffect: {fileID: 5855493992065471129, guid: d0fc5ebf83113b94d8368b7cd70dfad8, type: 3}
+  weatherEffectType: 1
   weatherPos: {x: 20, y: 20, z: 30}
   weatherRotation: {x: 120, y: 0, z: 0}
   weatherScale: {x: 90, y: 90}

@@ -28,6 +28,7 @@ public class LevelData : ScriptableObject
     [Header("Drop in any weather prefabs for the specific map")]
     [Tooltip("The weather should align with the theme of the map and based on what types of tiles it has, or go wild. It can also be left out null with no weather at all.")]
     public GameObject weatherEffect = null;
+    public WeatherType weatherEffectType = WeatherType.None;
     public Vector3 weatherPos = new Vector3(0f, 0f, 0f);
     public Vector3 weatherRotation = new Vector3(0f, 0f, 0f);
     public Vector2 weatherScale = new Vector2(1f, 1f);
