@@ -43,7 +43,12 @@ namespace ContourUI
             while (childCount > totalValue) RemoveAt(childCount - 1);
 
             for (int i = 0; i < childCount; i++)
-                this[i].EnableInClassList("pips__pip--filled", i < filledValue);
+            {
+                bool fill = i < filledValue;
+                if (this[i].ClassListContains("pips__pip--filled") == fill) continue;
+                this[i].EnableInClassList("pips__pip--filled", fill);
+                if (panel != null) this[i].Bump();   // only changes on screen swell
+            }
         }
     }
 }

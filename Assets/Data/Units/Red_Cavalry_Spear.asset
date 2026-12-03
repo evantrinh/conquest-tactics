@@ -18,4 +18,6 @@ MonoBehaviour:
   moveRange: 5
   attackRange: 2
   attackPattern: {fileID: 0}
+  skill: {fileID: 0}
   modelPrefab: {fileID: 7216692859958122158, guid: fea842eb77422f545a951f42c2617171, type: 3}
+  portrait: {fileID: 21300000, guid: eff5feb448ecb5646a6f7bafd361a091, type: 3}

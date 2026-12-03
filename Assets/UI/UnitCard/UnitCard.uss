@@ -31,6 +31,15 @@
     -unity-background-image-tint-color: var(--c-enemy);
 }
 
+.unit-card__face {
+    position: absolute;
+    left: 0;
+    right: 8px;
+    top: 0;
+    bottom: 0;
+    -unity-background-scale-mode: scale-and-crop;
+}
+
 .screen .unit-card__initial {
     font-size: 30px;
     color: var(--c-paper);

@@ -13,5 +13,7 @@ public class UnitData : ScriptableObject
     [Tooltip("Optional. The one skill this unit can use.")]
     public SkillData skill;
     public GameObject modelPrefab;
+    [Tooltip("Optional face image. When empty the interface shows the unit's initial.")]
+    public Sprite portrait;
     // add skills and stuff as needed later
 }

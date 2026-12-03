@@ -1,0 +1,108 @@
+/* The level intro text box */
+.intro-host,
+.intro {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.intro {
+    background-color: rgba(23, 22, 27, 0.35);
+}
+
+.intro__body {
+    position: absolute;
+    left: 80px;
+    right: 80px;
+    bottom: 40px;
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+.intro__frame {
+    width: 170px;
+    height: 190px;
+    margin-right: 4px;
+    justify-content: center;
+    -unity-background-image-tint-color: var(--c-paper);
+}
+
+.screen .intro__initial {
+    font-size: 72px;
+    color: var(--c-text-dark);
+    -unity-text-align: middle-center;
+}
+
+.intro__face {
+    position: absolute;
+    left: 6px;
+    right: 16px;
+    top: 6px;
+    bottom: 6px;
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.intro__box {
+    flex-grow: 1;
+    min-height: 150px;
+    padding: 16px 28px 12px 28px;
+    background-color: var(--c-ink);
+    border-top-width: 4px;
+    border-top-color: var(--c-gold);
+}
+
+.intro__nameplate {
+    align-self: flex-start;
+    min-width: 200px;
+    height: 36px;
+    margin-bottom: 10px;
+    padding-left: 22px;
+    padding-right: 28px;
+    justify-content: center;
+    -unity-background-image-tint-color: var(--c-paper);
+}
+
+.screen .intro__speaker {
+    font-size: 19px;
+    color: var(--c-text-dark);
+}
+
+.screen .intro__text {
+    flex-grow: 1;
+    font-size: 22px;
+    white-space: normal;
+}
+
+.screen .intro__hint {
+    align-self: flex-end;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--c-text-muted);
+}
+
+.intro__skip {
+    position: absolute;
+    right: 0;
+    top: 98px;
+    width: 120px;
+    height: 40px;
+    padding-left: 10px;
+    align-items: center;
+    justify-content: center;
+    -unity-background-image-tint-color: var(--c-ink);
+}
+
+.intro__skip:hover {
+    -unity-background-image-tint-color: var(--c-gold);
+}
+
+.screen .intro__skip-text {
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.screen .intro__skip:hover .intro__skip-text {
+    color: var(--c-text-dark);
+}

@@ -7,6 +7,7 @@
         <c:Shape kind="Notch" slant="16" class="unit-card__header">
             <c:Shape name="portraitShape" kind="CutRight" class="unit-card__portrait">
                 <ui:Label name="portrait" class="font-display unit-card__initial" />
+                <ui:VisualElement name="portraitImage" class="unit-card__face hidden" />
             </c:Shape>
             <ui:VisualElement>
                 <ui:Label name="unitName" class="font-display unit-card__name" />

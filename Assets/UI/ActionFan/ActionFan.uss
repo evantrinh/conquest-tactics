@@ -55,3 +55,7 @@
 .fan__button:disabled {
     opacity: 0.45;
 }
+
+.fan__button.fx {
+    transition-timing-function: ease-out-back;
+}

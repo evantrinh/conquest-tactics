@@ -55,3 +55,18 @@
 .hidden {
     display: none;
 }
+
+/* Entrance animations, driven by Widgets/UiFx.cs */
+.fx {
+    transition-property: translate, scale, rotate, opacity, letter-spacing;
+    transition-duration: 0.22s;
+    transition-timing-function: ease-out-cubic;
+}
+
+.screen .fx.from-left { translate: -48px 0; opacity: 0; transition-duration: 0s; }
+.screen .fx.from-right { translate: 48px 0; opacity: 0; transition-duration: 0s; }
+.screen .fx.from-above { translate: 0 -32px; opacity: 0; transition-duration: 0s; }
+.screen .fx.from-below { translate: 0 32px; opacity: 0; transition-duration: 0s; }
+.screen .fx.from-fade { opacity: 0; transition-duration: 0s; }
+.screen .fx.from-pop { scale: 0.4 0.4; opacity: 0; transition-duration: 0s; }
+.screen .fx.from-bump { scale: 1.35 1.35; transition-duration: 0s; }
