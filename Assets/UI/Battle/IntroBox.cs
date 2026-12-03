@@ -46,7 +46,7 @@ public class IntroBox
     {
         var line = lines[at];
         string name = !string.IsNullOrEmpty(line.speaker) ? line.speaker
-            : line.unit != null ? line.unit.displayName : "";
+            : line.unit != null ? line.unit.Title : "";
 
         namePlate.EnableInClassList("hidden", string.IsNullOrEmpty(name));
         speaker.text = name;

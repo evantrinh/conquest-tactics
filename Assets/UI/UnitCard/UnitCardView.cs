@@ -75,7 +75,7 @@ public class UnitCardView : MonoBehaviour
         card.EnableInClassList("unit-card--enemy", !ours);
         hpBar.EnableInClassList("hp-bar--enemy", !ours);
 
-        string unitName = unit.data.displayName;
+        string unitName = unit.data.Title;
         Portrait.Show(portraitImage, portrait, unit.data);
         nameLabel.text = unitName;
         subtitle.text = ours ? "PLAYER / " + Status(battle, unit) : "ENEMY";

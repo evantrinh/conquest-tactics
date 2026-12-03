@@ -9,6 +9,13 @@ public class GridManager : MonoBehaviour, IGrid
     public TileSet tileSet;
     public float heightStep = 0.5f;
 
+    [Tooltip("Shows the board as a pillar of ground against a sky gradient. Off uses the flat plane under the board.")]
+    public bool landSlice = true;
+    [Tooltip("How far the sides reach down. Make it long enough to leave the bottom of the screen.")]
+    public float landDepth = 14f;
+    [Tooltip("How much of the sides the camera makes room for. The rest runs off screen.")]
+    public float framedDepth = 1f;
+
     // World-space box around the finished board. The camera uses it to frame the level.
     public Bounds BoardBounds { get; private set; }
 
@@ -43,7 +50,7 @@ public class GridManager : MonoBehaviour, IGrid
 
         rotateLight();
         adjustFog();
-        spawnPlane();
+        if (!landSlice) spawnPlane();
         applyWeather();
 
         var container = new GameObject(ContainerName);
@@ -72,10 +79,18 @@ public class GridManager : MonoBehaviour, IGrid
             if (entry != null && entry.tint) Tint(tile, entry.color, block);
         }
 
+        float below = 0f;
+        if (landSlice)
+        {
+            LandSlice.Build(container.transform, tileSet.fallbackPrefab, level.width, level.depth, landDepth);
+            if (Application.isPlaying) LandBackdrop.Build(container.transform, level);
+            below = Mathf.Min(framedDepth, landDepth);
+        }
+
         float maxTop = (maxHeight + 1) * heightStep;
         BoardBounds = new Bounds(
-            transform.position + new Vector3((level.width - 1) / 2f, maxTop / 2f, (level.depth - 1) / 2f),
-            new Vector3(level.width, maxTop, level.depth));
+            transform.position + new Vector3((level.width - 1) / 2f, (maxTop - below) / 2f, (level.depth - 1) / 2f),
+            new Vector3(level.width, maxTop + below, level.depth));
 
         GameEvents.OnLevelBuilt?.Invoke(BoardBounds);
     }

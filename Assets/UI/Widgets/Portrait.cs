@@ -11,7 +11,7 @@ namespace ContourUI
             image.EnableInClassList("hidden", sprite == null);
             image.style.backgroundImage = sprite == null ? new StyleBackground() : new StyleBackground(sprite);
 
-            string name = unit == null ? null : unit.displayName;
+            string name = unit == null ? null : unit.Title;
             initial.text = sprite != null || string.IsNullOrEmpty(name) ? "" : name.Substring(0, 1);
         }
     }

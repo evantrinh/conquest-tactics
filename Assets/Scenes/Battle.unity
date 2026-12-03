@@ -269,7 +269,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2e97efe9a22e974b8b02a655772b2e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraRig
-  pitch: 40
+  pitch: 33
   startYaw: 45
   margin: 1.15
   smoothTime: 0.25
