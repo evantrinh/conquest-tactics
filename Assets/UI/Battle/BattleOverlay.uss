@@ -76,9 +76,31 @@
     align-items: center;
 }
 
+.score__slot {
+    width: 64px;
+    height: 64px;
+}
+
 .score__star {
     width: 64px;
     height: 64px;
+}
+
+.score__star--fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.screen .score__turns {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 478px;
+    font-size: 16px;
+    letter-spacing: 3px;
+    color: var(--c-text-muted);
+    -unity-text-align: upper-center;
 }
 
 .screen .score__label {
@@ -134,4 +156,41 @@
 
 .screen .action:hover .action__text {
     color: var(--c-text-dark);
+}
+
+/* Entrances. The banner cuts in along its own slant, from the lower left. */
+.banner.fx {
+    transition-duration: 0.28s;
+}
+
+.screen .banner.fx.from-diagonal {
+    translate: -100% 96px;
+    transition-duration: 0s;
+}
+
+.screen .banner__title.fx {
+    transition-duration: 0.4s;
+}
+
+.screen .banner__title.fx.from-spread {
+    letter-spacing: 44px;
+    opacity: 0;
+    transition-duration: 0s;
+}
+
+.screen .score__star.fx {
+    transition-duration: 0.28s;
+    transition-timing-function: ease-out-back;
+}
+
+.screen .score__star.fx.from-stamp {
+    scale: 2.4 2.4;
+    rotate: -35deg;
+    opacity: 0;
+    transition-duration: 0s;
+}
+
+/* Hidden buttons cannot be clicked before they arrive */
+.screen .action.fx.from-below {
+    visibility: hidden;
 }

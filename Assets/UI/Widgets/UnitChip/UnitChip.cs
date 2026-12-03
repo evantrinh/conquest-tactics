@@ -7,6 +7,7 @@ namespace ContourUI
     public partial class UnitChip : Shape
     {
         readonly Label portrait = new Label();
+        readonly VisualElement face = new VisualElement();
         readonly HpBar hpBar = new HpBar();
         readonly VisualElement ready = new VisualElement();
 
@@ -19,18 +20,20 @@ namespace ContourUI
             band.AddToClassList("unit-chip__band");
             portrait.AddToClassList("unit-chip__portrait");
             portrait.AddToClassList("font-display");
+            face.AddToClassList("unit-chip__face");
             ready.AddToClassList("unit-chip__ready");
             hpBar.AddToClassList("unit-chip__hp");
 
             Add(band);
             Add(portrait);
+            Add(face);
             Add(ready);
             Add(hpBar);
         }
 
-        public void Show(string unitName, int hp, int maxHp, bool canAct)
+        public void Show(UnitData unit, int hp, int maxHp, bool canAct)
         {
-            portrait.text = string.IsNullOrEmpty(unitName) ? "" : unitName.Substring(0, 1);
+            Portrait.Show(face, portrait, unit);
             hpBar.SetHp(hp, maxHp);
             ready.EnableInClassList("hidden", !canAct);
             EnableInClassList("unit-chip--done", !canAct);

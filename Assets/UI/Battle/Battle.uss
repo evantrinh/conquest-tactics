@@ -145,3 +145,54 @@
     letter-spacing: 2px;
     color: var(--c-text-dark);
 }
+
+.turn-banner-host {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 150px;
+    height: 64px;
+    align-items: center;
+}
+
+.turn-banner {
+    width: 440px;
+    height: 64px;
+    align-items: center;
+    justify-content: center;
+    -unity-background-image-tint-color: var(--c-player);
+}
+
+.screen .turn-banner--enemy {
+    -unity-background-image-tint-color: var(--c-enemy);
+}
+
+.screen .turn-banner__text {
+    font-size: 28px;
+    letter-spacing: 8px;
+}
+
+/* A slow, short glide in, with the letters drawing together */
+.turn-banner.fx,
+.screen .turn-banner__text.fx {
+    transition-duration: 0.5s;
+}
+
+.screen .turn-banner__text.fx.from-spread {
+    letter-spacing: 18px;
+    opacity: 0;
+    transition-duration: 0s;
+}
+
+.screen .turn-banner.fx.from-sweep {
+    translate: -80px 0;
+    opacity: 0;
+    transition-duration: 0s;
+}
+
+.screen .turn-banner.fx.turn-banner--leaving {
+    translate: 80px 0;
+    opacity: 0;
+    transition-duration: 0.4s;
+    transition-timing-function: ease-in-sine;
+}

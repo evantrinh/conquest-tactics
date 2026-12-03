@@ -6,4 +6,5 @@ public static class GameSession
     public static CampaignData selectedCampaign;
     public static LevelData selectedLevel;
     public static bool openLevelSelect;   // set when leaving a battle to pick another level
+    public static bool skipIntro;         // set on restart, so the intro is not repeated
 }

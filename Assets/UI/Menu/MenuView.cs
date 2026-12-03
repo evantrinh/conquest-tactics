@@ -18,6 +18,7 @@ public class MenuView : MonoBehaviour
     VisualElement homePage, campaignPage, levelPage, homeList, campaignList, levelList, feature, featureStars;
     Label levelHeading, featureNumber, featureName, featureText;
     CampaignData chosen;
+    LevelData featured;   // the level the right-hand panel shows
 
     // The hook for unlock progress later. Everything is open for now.
     bool IsUnlocked(CampaignData campaign, int levelIndex) => true;
@@ -41,6 +42,11 @@ public class MenuView : MonoBehaviour
 
         Time.timeScale = 1f;
 
+        // The backdrop slides in once, when the menu opens
+        root.Q<VisualElement>(className: "menu-stripe").Enter("from-offscreen", 60);
+        root.Q<VisualElement>(className: "menu-side").Enter("from-offscreen");
+        root.Q<Label>("title").Enter("from-left", 180);
+
         homeList.Clear();
         homeList.Add(Item(null, "PLAY", ShowCampaigns));
         homeList.Add(Item(null, "QUIT", Quit));
@@ -60,7 +66,19 @@ public class MenuView : MonoBehaviour
         feature.EnableInClassList("hidden", page != levelPage);
     }
 
-    void ShowHome() => Show(homePage);
+    void ShowHome()
+    {
+        Show(homePage);
+        Reveal(homeList, 260);
+    }
+
+    // The entries of a page slide in one after another
+    static void Reveal(VisualElement list, long start = 0)
+    {
+        int i = 0;
+        foreach (var item in list.Children())
+            item.Enter("from-left", start + Math.Min(i++, 8) * 55);
+    }
 
     void ShowCampaigns()
     {
@@ -76,6 +94,7 @@ public class MenuView : MonoBehaviour
             }
         campaignList.Add(Back(ShowHome));
         Show(campaignPage);
+        Reveal(campaignList);
     }
 
     void ShowLevels(CampaignData campaign)
@@ -85,8 +104,7 @@ public class MenuView : MonoBehaviour
         levelList.Clear();
         Show(levelPage);
         feature.AddToClassList("hidden");
-
-        bool featured = false;
+        featured = null;
         if (campaign.levels == null || campaign.levels.Length == 0)
             levelList.Add(new Label("This campaign has no levels yet."));
         else
@@ -105,9 +123,10 @@ public class MenuView : MonoBehaviour
                 item.SetEnabled(IsUnlocked(campaign, i));
                 levelList.Add(item);
 
-                if (!featured) { Feature(index, level); featured = true; }
+                if (featured == null) Feature(index, level);
             }
         levelList.Add(Back(ShowCampaigns));
+        Reveal(levelList);
     }
 
     // The large panel on the right for the level under the cursor
@@ -121,6 +140,10 @@ public class MenuView : MonoBehaviour
         featureStars.Clear();
         AddStars(featureStars, best);
         feature.RemoveFromClassList("hidden");
+
+        // Only a different level replays the entrance, not hovering the same one again
+        if (level != featured) feature.Enter("from-right");
+        featured = level;
     }
 
     static void AddStars(VisualElement row, int earned)

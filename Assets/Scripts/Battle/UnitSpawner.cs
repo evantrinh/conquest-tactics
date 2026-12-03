@@ -53,7 +53,7 @@ public class UnitSpawner : MonoBehaviour
             go.GetComponent<Renderer>().SetPropertyBlock(block);
         }
 
-        go.name = s.team + "_" + s.unit.displayName;
+        go.name = s.team + "_" + s.unit.Title;
         go.transform.position = grid.TileToWorld(s.position) + Vector3.up * lift;
 
         // Mouse selection needs a collider

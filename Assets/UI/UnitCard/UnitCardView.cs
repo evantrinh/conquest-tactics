@@ -7,7 +7,7 @@ using UnityEngine.UIElements;
 [RequireComponent(typeof(UIDocument))]
 public class UnitCardView : MonoBehaviour
 {
-    VisualElement card, skillBlock, apTag;
+    VisualElement card, skillBlock, apTag, portraitImage;
     Label portrait, nameLabel, subtitle, hpValue, hpMax, attackStat, moveStat, rangeStat;
     Label skillName, skillSp, skillAp, skillDescription;
     HpBar hpBar;
@@ -21,6 +21,7 @@ public class UnitCardView : MonoBehaviour
         skillBlock = root.Q<VisualElement>("skillBlock");
         apTag = root.Q<VisualElement>("apTag");
         portrait = root.Q<Label>("portrait");
+        portraitImage = root.Q<VisualElement>("portraitImage");
         nameLabel = root.Q<Label>("unitName");
         subtitle = root.Q<Label>("unitSubtitle");
         hpValue = root.Q<Label>("hpValue");
@@ -47,6 +48,7 @@ public class UnitCardView : MonoBehaviour
 
     void Show(Unit unit)
     {
+        if (shown != unit) card.Enter("from-left");
         shown = unit;
         card.AddToClassList("unit-card--shown");
         Refresh();
@@ -73,8 +75,8 @@ public class UnitCardView : MonoBehaviour
         card.EnableInClassList("unit-card--enemy", !ours);
         hpBar.EnableInClassList("hp-bar--enemy", !ours);
 
-        string unitName = unit.data.displayName;
-        portrait.text = string.IsNullOrEmpty(unitName) ? "" : unitName.Substring(0, 1);
+        string unitName = unit.data.Title;
+        Portrait.Show(portraitImage, portrait, unit.data);
         nameLabel.text = unitName;
         subtitle.text = ours ? "PLAYER / " + Status(battle, unit) : "ENEMY";
 

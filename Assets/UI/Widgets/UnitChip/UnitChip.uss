@@ -23,6 +23,15 @@
     -unity-text-align: upper-center;
 }
 
+.unit-chip__face {
+    position: absolute;
+    left: 14px;
+    top: 10px;
+    width: 48px;
+    height: 48px;
+    -unity-background-scale-mode: scale-and-crop;
+}
+
 .unit-chip__hp {
     position: absolute;
     left: 16px;

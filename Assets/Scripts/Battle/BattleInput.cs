@@ -105,6 +105,7 @@ public class BattleInput : MonoBehaviour
     {
         var view = BattleScreenView.Instance;
         if (view != null && view.IsPaused) view.Resume();
+        else if (view != null && view.IsIntroOpen) view.SkipIntro();
         else if (view != null && view.IsOverlayOpen) return;
         else if (state == State.Targeting) CancelTargeting();
         else if (state == State.Selected || state == State.Inspecting) Deselect();
