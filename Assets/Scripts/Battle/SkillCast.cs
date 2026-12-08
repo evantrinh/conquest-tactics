@@ -12,6 +12,10 @@ public static class SkillCast
     {
         var battle = BattleManager.Instance;
         if (!battle.BeginCast(caster, skill, center)) yield break;
+
+        var sounds = caster.GetComponentInChildren<UnitSounds>();
+        if (sounds != null) sounds.PlaySkill();
+
         yield return new WaitForSeconds(Windup);
         battle.ResolveCast(caster, skill, center);
         yield return new WaitForSeconds(Recover);

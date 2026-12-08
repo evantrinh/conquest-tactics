@@ -164,6 +164,13 @@ public class BattleManager : MonoBehaviour
         GameEvents.OnUnitKilled?.Invoke(unit);
         GameEvents.OnKillScored?.Invoke(killer, unit);
         foreach (var c in unit.GetComponentsInChildren<Collider>()) c.enabled = false;
+
+        var killedSounds = unit.GetComponentInChildren<UnitSounds>();
+        if (killedSounds != null) 
+        {
+            killedSounds.StopMove(); 
+            killedSounds.PlayDeath();
+        }
         
         var anim = unit.GetComponentInChildren<Animator>();
         if (anim != null) anim.SetBool("IsDead", true);
