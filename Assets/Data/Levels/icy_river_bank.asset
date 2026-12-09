@@ -19,46 +19,51 @@ MonoBehaviour:
   weatherPos: {x: 20, y: 15, z: 20}
   weatherRotation: {x: 160, y: 0, z: 0}
   weatherScale: {x: 80, y: 80}
+  weatherEffectType: 2
+  HPMultiplier: 0.9
+  attackMultiplier: 0.6
+  movementRangeMultiplier: 0.75
+  attackRangeMultiplier: 0.7
   toggleFog: 1
   fogDensity: 0.005
   fogTint: {r: 0.9245283, g: 0.9245283, b: 0.9245283, a: 1}
   planeColor: {r: 0.8867924, g: 0.8867924, b: 0.8867924, a: 1}
   spawns:
-  - unit: {fileID: 11400000, guid: 3d9fb2f7acd683b4f84705986a01bb4f, type: 2}
-    position: {x: 0, y: 29}
+  - unit: {fileID: 11400000, guid: d773d859020a2ce49b0d931d6171ba31, type: 2}
+    position: {x: 4, y: 25}
     team: 0
-  - unit: {fileID: 11400000, guid: 3d9fb2f7acd683b4f84705986a01bb4f, type: 2}
-    position: {x: 0, y: 28}
+  - unit: {fileID: 11400000, guid: d773d859020a2ce49b0d931d6171ba31, type: 2}
+    position: {x: 4, y: 24}
     team: 0
-  - unit: {fileID: 11400000, guid: 3d9fb2f7acd683b4f84705986a01bb4f, type: 2}
-    position: {x: 0, y: 27}
+  - unit: {fileID: 11400000, guid: d773d859020a2ce49b0d931d6171ba31, type: 2}
+    position: {x: 4, y: 23}
     team: 0
-  - unit: {fileID: 11400000, guid: 3d9fb2f7acd683b4f84705986a01bb4f, type: 2}
-    position: {x: 0, y: 26}
+  - unit: {fileID: 11400000, guid: 632e5cc3e8623d044995771bc33d3e4d, type: 2}
+    position: {x: 4, y: 22}
     team: 0
-  - unit: {fileID: 11400000, guid: 3d9fb2f7acd683b4f84705986a01bb4f, type: 2}
-    position: {x: 0, y: 25}
+  - unit: {fileID: 11400000, guid: 632e5cc3e8623d044995771bc33d3e4d, type: 2}
+    position: {x: 4, y: 21}
     team: 0
-  - unit: {fileID: 11400000, guid: 3d9fb2f7acd683b4f84705986a01bb4f, type: 2}
-    position: {x: 0, y: 24}
+  - unit: {fileID: 11400000, guid: 632e5cc3e8623d044995771bc33d3e4d, type: 2}
+    position: {x: 4, y: 20}
     team: 0
   - unit: {fileID: 11400000, guid: 0e841e790d2355247964362f9903af26, type: 2}
-    position: {x: 35, y: 2}
+    position: {x: 31, y: 6}
     team: 1
   - unit: {fileID: 11400000, guid: 0e841e790d2355247964362f9903af26, type: 2}
-    position: {x: 35, y: 3}
+    position: {x: 31, y: 7}
     team: 1
   - unit: {fileID: 11400000, guid: 0e841e790d2355247964362f9903af26, type: 2}
-    position: {x: 35, y: 4}
+    position: {x: 31, y: 8}
     team: 1
   - unit: {fileID: 11400000, guid: 0e841e790d2355247964362f9903af26, type: 2}
-    position: {x: 35, y: 5}
+    position: {x: 31, y: 9}
     team: 1
   - unit: {fileID: 11400000, guid: 0e841e790d2355247964362f9903af26, type: 2}
-    position: {x: 35, y: 6}
+    position: {x: 31, y: 10}
     team: 1
   - unit: {fileID: 11400000, guid: 0e841e790d2355247964362f9903af26, type: 2}
-    position: {x: 35, y: 7}
+    position: {x: 31, y: 11}
     team: 1
   actionPointsOverride: 0
   width: 36

@@ -76,7 +76,8 @@ public class GridManager : MonoBehaviour, IGrid
             tile.AddComponent<TileCoord>().pos = new Vector2Int(x, y);
 
             var entry = tileSet.GetEntry(type);
-            if (entry != null && entry.tint) Tint(tile, entry.color, block);
+            //if (entry != null && entry.tint) Tint(tile, entry.color, block);
+            ApplyAppearance(tile, entry, block);
         }
 
         float below = 0f;
@@ -102,6 +103,33 @@ public class GridManager : MonoBehaviour, IGrid
         block.SetColor("_Color", color);       // built-in render pipeline shaders
         foreach (var r in tile.GetComponentsInChildren<Renderer>())
             r.SetPropertyBlock(block);
+    }
+
+    static void ApplyAppearance(GameObject tile, TileSet.Entry entry, MaterialPropertyBlock block)
+    {
+        if (entry == null) return;
+
+        block.Clear();
+
+        // Apply color tint.
+        if (entry.tint)
+        {
+            block.SetColor("_BaseColor", entry.color);
+            block.SetColor("_Color", entry.color);
+        }
+
+        // Apply albedo texture.
+        if (entry.albedoTexture != null)
+        {
+            block.SetTexture("_BaseMap", entry.albedoTexture);
+            block.SetTexture("_MainTex", entry.albedoTexture);
+            block.SetTexture("_BaseColorMap", entry.albedoTexture);
+        }
+
+        foreach (var renderer in tile.GetComponentsInChildren<Renderer>())
+        {
+            renderer.SetPropertyBlock(block);
+        }
     }
 
     void spawnPlane()
