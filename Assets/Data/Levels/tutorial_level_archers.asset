@@ -28,14 +28,18 @@ MonoBehaviour:
     #1 #0 #0 #0 #0 #0 #1'
   lightRotation: {x: 90, y: 0}
   weatherEffect: {fileID: 0}
-  weatherEffectType: 0
   weatherPos: {x: 0, y: 0, z: 0}
   weatherRotation: {x: 0, y: 0, z: 0}
   weatherScale: {x: 1, y: 1}
+  weatherEffectType: 0
+  HPMultiplier: 1
+  attackMultiplier: 1
+  movementRangeMultiplier: 1
+  attackRangeMultiplier: 1
   toggleFog: 0
   fogDensity: 0
   fogTint: {r: 1, g: 1, b: 1, a: 1}
-  planeColor: {r: 0.6509434, g: 0.6509434, b: 0.6509434, a: 1}
+  planeColor: {r: 0.6320754, g: 0.46953428, b: 0.03875936, a: 1}
   spawns:
   - unit: {fileID: 11400000, guid: c7f12ae73a7c952408153eaf89ec07bf, type: 2}
     position: {x: 1, y: 3}
