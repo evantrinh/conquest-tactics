@@ -74,9 +74,6 @@ MonoBehaviour:
   - unit: {fileID: 11400000, guid: ec34cde7f9d51934494c0a51e514f218, type: 2}
     position: {x: 4, y: 8}
     team: 1
-  - unit: {fileID: 11400000, guid: ec34cde7f9d51934494c0a51e514f218, type: 2}
-    position: {x: 0, y: 0}
-    team: 1
   - unit: {fileID: 11400000, guid: 03abeaffff3646b4787d5a17f5754826, type: 2}
     position: {x: 8, y: 8}
     team: 1

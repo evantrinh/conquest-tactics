@@ -136,7 +136,8 @@ public class BattleManager : MonoBehaviour
         var grid = GridManager.Instance;
         Points.Spend(SkillActionCost(caster, skill));
         SkillPoints.Spend(caster, skill.spCost);
-        acted.Add(caster);
+        // Rally leaves the caster free to move and attack, so the extra points can all be used
+        if (skill.effect != SkillEffect.GrantAP) acted.Add(caster);
         GameEvents.OnSkillUsed?.Invoke(caster, skill, Skills.AreaTiles(grid, skill, center));
         return true;
     }

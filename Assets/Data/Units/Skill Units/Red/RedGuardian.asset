@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: RedGuardian
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
   displayName: Red Guardian
-  maxHP: 220
-  attack: 42
+  maxHP: 180
+  attack: 30
   moveRange: 3
   attackRange: 1
   attackPattern: {fileID: 0}

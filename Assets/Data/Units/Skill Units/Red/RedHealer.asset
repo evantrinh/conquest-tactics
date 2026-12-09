@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: RedHealer
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
   displayName: Red Healer
-  maxHP: 180
-  attack: 38
+  maxHP: 120
+  attack: 20
   moveRange: 4
   attackRange: 1
   attackPattern: {fileID: 0}

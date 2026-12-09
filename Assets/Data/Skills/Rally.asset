@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Rally
   effect: 2
   targeting: 1
-  description: Adds 2 action points to the pool for this turn. Costs no action points.
+  description: Adds 2 action points this turn. The Herald can still move and attack.
   castAnimation: 1
   spCost: 3
   actionCost: 0

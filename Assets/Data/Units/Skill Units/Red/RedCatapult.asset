@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: RedCatapult
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
   displayName: Red Catapult
-  maxHP: 160
-  attack: 40
+  maxHP: 110
+  attack: 25
   moveRange: 2
   attackRange: 1
   attackPattern: {fileID: 0}

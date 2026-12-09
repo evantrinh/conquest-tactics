@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: RedRanger
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
   displayName: Red Ranger
-  maxHP: 110
-  attack: 50
+  maxHP: 100
+  attack: 35
   moveRange: 3
   attackRange: 2
   attackPattern: {fileID: 11400000, guid: 51283870e0520ea45b92b3f1cfa66326, type: 2}
