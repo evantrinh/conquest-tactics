@@ -58,27 +58,7 @@ public class GridManager : MonoBehaviour, IGrid
         // In edit mode, keep generated tiles out of the saved scene file
         if (!Application.isPlaying) container.hideFlags = HideFlags.DontSave;
 
-        var block = new MaterialPropertyBlock();
-        int maxHeight = 0;
-
-        for (int y = 0; y < level.depth; y++)
-        for (int x = 0; x < level.width; x++)
-        {
-            var type = level.tileTypes[level.Index(x, y)];
-            int h = level.tileHeights[level.Index(x, y)];
-            maxHeight = Mathf.Max(maxHeight, h);
-            float top = (h + 1) * heightStep;
-
-            var tile = Instantiate(tileSet.GetPrefab(type), container.transform);
-            tile.name = "Tile_" + x + "_" + y + "_" + type;
-            tile.transform.localScale = new Vector3(1, top, 1);
-            tile.transform.localPosition = new Vector3(x, top / 2f, y);
-            tile.AddComponent<TileCoord>().pos = new Vector2Int(x, y);
-
-            var entry = tileSet.GetEntry(type);
-            //if (entry != null && entry.tint) Tint(tile, entry.color, block);
-            ApplyAppearance(tile, entry, block);
-        }
+        int maxHeight = BuildBoard(container.transform, level, tileSet, heightStep);
 
         float below = 0f;
         if (landSlice)
@@ -94,6 +74,35 @@ public class GridManager : MonoBehaviour, IGrid
             new Vector3(level.width, maxTop + below, level.depth));
 
         GameEvents.OnLevelBuilt?.Invoke(BoardBounds);
+    }
+
+    // Creates the tiles of a level under the container and returns the highest step on it.
+    // The menu preview uses this too, so both draw a level the same way.
+    public static int BuildBoard(Transform container, LevelData level, TileSet tileSet, float heightStep)
+    {
+        var block = new MaterialPropertyBlock();
+        int maxHeight = 0;
+
+        for (int y = 0; y < level.depth; y++)
+        for (int x = 0; x < level.width; x++)
+        {
+            var type = level.tileTypes[level.Index(x, y)];
+            int h = level.tileHeights[level.Index(x, y)];
+            maxHeight = Mathf.Max(maxHeight, h);
+            float top = (h + 1) * heightStep;
+
+            var tile = Instantiate(tileSet.GetPrefab(type), container);
+            tile.name = "Tile_" + x + "_" + y + "_" + type;
+            tile.transform.localScale = new Vector3(1, top, 1);
+            tile.transform.localPosition = new Vector3(x, top / 2f, y);
+            tile.AddComponent<TileCoord>().pos = new Vector2Int(x, y);
+
+            var entry = tileSet.GetEntry(type);
+            //if (entry != null && entry.tint) Tint(tile, entry.color, block);
+            ApplyAppearance(tile, entry, block);
+        }
+
+        return maxHeight;
     }
 
     // Colours a tile without creating a new material for each one

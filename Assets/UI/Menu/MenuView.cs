@@ -12,6 +12,10 @@ public class MenuView : MonoBehaviour
     public GameCatalog catalog;
     public string gameTitle = "Contour Tactics";
     public string battleSceneName = "Battle";
+    [Tooltip("Draws the level behind the menu. Without it the right side stays a plain panel.")]
+    public TileSet tileSet;
+    [Tooltip("Shown while no level is under the cursor.")]
+    public LevelData skyLevel;
 
     static readonly string[] Numerals = { "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X" };
 
@@ -19,6 +23,8 @@ public class MenuView : MonoBehaviour
     Label levelHeading, featureNumber, featureName, featureText;
     CampaignData chosen;
     LevelData featured;   // the level the right-hand panel shows
+    MenuPreview preview;
+    VisualElement menuRoot, stripe;
 
     // The hook for unlock progress later. Everything is open for now.
     bool IsUnlocked(CampaignData campaign, int levelIndex) => true;
@@ -42,6 +48,14 @@ public class MenuView : MonoBehaviour
 
         Time.timeScale = 1f;
 
+        menuRoot = root.Q<VisualElement>("menuRoot");
+        stripe = root.Q<VisualElement>(className: "menu-stripe");
+        if (tileSet != null && tileSet.fallbackPrefab != null && skyLevel != null)
+        {
+            preview = new MenuPreview(tileSet);
+            root.Q<VisualElement>("backdrop").AddToClassList("menu-backdrop--clear");
+        }
+
         // The backdrop slides in once, when the menu opens
         root.Q<VisualElement>(className: "menu-stripe").Enter("from-offscreen", 60);
         root.Q<VisualElement>(className: "menu-side").Enter("from-offscreen");
@@ -58,8 +72,16 @@ public class MenuView : MonoBehaviour
         GameSession.openLevelSelect = false;
     }
 
+    void Update()
+    {
+        if (preview == null) return;
+        float width = menuRoot.layout.width;
+        if (width > 0f) preview.Frame(stripe.layout.width / width);
+    }
+
     void Show(VisualElement page)
     {
+        preview?.Show(skyLevel);
         homePage.EnableInClassList("hidden", page != homePage);
         campaignPage.EnableInClassList("hidden", page != campaignPage);
         levelPage.EnableInClassList("hidden", page != levelPage);
@@ -122,8 +144,6 @@ public class MenuView : MonoBehaviour
                 item.RegisterCallback<PointerEnterEvent>(_ => Feature(index, level));
                 item.SetEnabled(IsUnlocked(campaign, i));
                 levelList.Add(item);
-
-                if (featured == null) Feature(index, level);
             }
         levelList.Add(Back(ShowCampaigns));
         Reveal(levelList);
@@ -144,6 +164,7 @@ public class MenuView : MonoBehaviour
         // Only a different level replays the entrance, not hovering the same one again
         if (level != featured) feature.Enter("from-right");
         featured = level;
+        preview?.Show(level);
     }
 
     static void AddStars(VisualElement row, int earned)
