@@ -33,6 +33,9 @@ public static class UnitMotion
         var anim = unit.GetComponentInChildren<Animator>();
         if (anim != null) anim.SetBool("IsMoving", true);
 
+        var sounds = unit.GetComponentInChildren<UnitSounds>();   // NEW
+        if (sounds != null) sounds.StartMove();                   // NEW
+
         for (float t = 0f; t < duration; t += Time.deltaTime)
         {
             unit.transform.position = Vector3.Lerp(from, to, t / duration);
@@ -46,6 +49,7 @@ public static class UnitMotion
         unit.gridPos = target;
 
         if (anim != null) anim.SetBool("IsMoving", false);
+        if (sounds != null) sounds.StopMove();                    // NEW
     }
 
     // Steps toward the target and back. onHit runs at the furthest point.
@@ -57,12 +61,15 @@ public static class UnitMotion
         Vector3 peak = from + dir.normalized * distance;
         float half = duration * 0.5f;
 
-    // Face the target for the attack
+        // Face the target for the attack
         if (dir.sqrMagnitude > 0.0001f)
             attacker.transform.rotation = FaceRotation(dir);
 
         var anim = attacker.GetComponentInChildren<Animator>();
         if (anim != null) anim.SetBool("IsAttacking", true);
+
+        var attackSounds = attacker.GetComponentInChildren<UnitSounds>();   // NEW
+        if (attackSounds != null) attackSounds.PlayAttack();                // NEW
 
         for (float t = 0f; t < half; t += Time.deltaTime)
         {
