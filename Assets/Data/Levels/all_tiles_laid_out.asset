@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cd88926bdc0cc5a4cb3e81904ccaa04e, type: 3}
-  m_Name: New_Test
+  m_Name: all_tiles_laid_out
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
-  levelName: 
+  levelName: All Tiles Laid Out
   layout: 'g0 d0 s0 w0 #0 m0 i0 l0 +0 ^0 q0
 
     g0 d0 s0 w0 #0 m0 i0 l0 +0 ^0 q0
@@ -24,7 +24,22 @@ MonoBehaviour:
     g1 d1 s1 w1 #1 m1 i1 l1 +1 ^1 q1
 
     g1 d1 s1 w1 #1 m1 i1 l1 +1 ^1 q1'
+  lightRotation: {x: 90, y: 0}
+  weatherEffect: {fileID: 0}
+  weatherPos: {x: 0, y: 0, z: 0}
+  weatherRotation: {x: 0, y: 0, z: 0}
+  weatherScale: {x: 1, y: 1}
+  weatherEffectType: 0
+  HPMultiplier: 1
+  attackMultiplier: 1
+  movementRangeMultiplier: 1
+  attackRangeMultiplier: 1
+  toggleFog: 0
+  fogDensity: 0
+  fogTint: {r: 1, g: 1, b: 1, a: 1}
+  planeColor: {r: 1, g: 1, b: 1, a: 1}
   spawns: []
+  actionPointsOverride: 0
   width: 11
   depth: 6
   tileHeights: 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000i

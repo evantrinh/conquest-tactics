@@ -64,6 +64,7 @@ MonoBehaviour:
     +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0'
   lightRotation: {x: 85, y: 10}
   weatherEffect: {fileID: 5766005220675638776, guid: 209c204a102733549a684e26bf8b4549, type: 3}
+  weatherEffectType: 3
   weatherPos: {x: 15, y: 10, z: 55}
   weatherRotation: {x: 175, y: 0, z: 0}
   weatherScale: {x: 70, y: 70}

@@ -31,6 +31,16 @@ public class LevelData : ScriptableObject
     public Vector3 weatherPos = new Vector3(0f, 0f, 0f);
     public Vector3 weatherRotation = new Vector3(0f, 0f, 0f);
     public Vector2 weatherScale = new Vector2(1f, 1f);
+    public WeatherType weatherEffectType = WeatherType.None;
+    [Header("Weather Effects on Unit Stats")]
+    [Range(0f, 1f)]
+    public float HPMultiplier = 1f;
+    [Range(0f, 1f)]
+    public float attackMultiplier = 1f;
+    [Range(0f, 1f)]
+    public float movementRangeMultiplier = 1f;
+    [Range(0f, 1f)]
+    public float attackRangeMultiplier = 1f;
 
     [Header("Toggle the fog and edit its density and tint")]
     [Tooltip("Choose when including a weather to add climatic realism. Density and tint of the fog should match the type of weather, such as gray downcast for torrential downpour or yellowish-orange for sandstorms.")]

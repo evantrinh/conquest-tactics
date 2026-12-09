@@ -76,16 +76,69 @@ MonoBehaviour:
     d0 d0 d0 d0 d0 s0 s1 s1 s1 s1 s2 s2 s5 s5 s5 s5 s5 #9 s5 s5 s5 s5 s5 s5 s5
 
     d0 d0 d0 d0 d0 s0 s1 s1 s1 s1 s2 s2 s5 s5 s5 s5 s5 #9 s5 s5 s5 s5 s5 s5 s5'
-  lightRotation: {x: 45, y: 80}
+  lightRotation: {x: 30, y: 80}
   weatherEffect: {fileID: 5855493992065471129, guid: d0fc5ebf83113b94d8368b7cd70dfad8, type: 3}
   weatherPos: {x: 20, y: 20, z: 30}
   weatherRotation: {x: 120, y: 0, z: 0}
   weatherScale: {x: 90, y: 90}
+  weatherEffectType: 1
+  HPMultiplier: 1
+  attackMultiplier: 0.8
+  movementRangeMultiplier: 0.9
+  attackRangeMultiplier: 0.75
   toggleFog: 1
-  fogDensity: 0.002
+  fogDensity: 0.003
   fogTint: {r: 0.735849, g: 0.735849, b: 0.735849, a: 1}
   planeColor: {r: 0.4245283, g: 0.2180418, b: 0.054067288, a: 1}
-  spawns: []
+  spawns:
+  - unit: {fileID: 0}
+    position: {x: 0, y: 0}
+    team: 0
+  - unit: {fileID: 0}
+    position: {x: 0, y: 0}
+    team: 0
+  - unit: {fileID: 0}
+    position: {x: 0, y: 0}
+    team: 0
+  - unit: {fileID: 0}
+    position: {x: 0, y: 0}
+    team: 0
+  - unit: {fileID: 0}
+    position: {x: 0, y: 0}
+    team: 0
+  - unit: {fileID: 0}
+    position: {x: 0, y: 0}
+    team: 0
+  - unit: {fileID: 0}
+    position: {x: 0, y: 0}
+    team: 0
+  - unit: {fileID: 0}
+    position: {x: 0, y: 0}
+    team: 0
+  - unit: {fileID: 0}
+    position: {x: 0, y: 0}
+    team: 0
+  - unit: {fileID: 0}
+    position: {x: 0, y: 0}
+    team: 0
+  - unit: {fileID: 0}
+    position: {x: 0, y: 0}
+    team: 0
+  - unit: {fileID: 0}
+    position: {x: 0, y: 0}
+    team: 0
+  - unit: {fileID: 0}
+    position: {x: 0, y: 0}
+    team: 0
+  - unit: {fileID: 0}
+    position: {x: 0, y: 0}
+    team: 0
+  - unit: {fileID: 0}
+    position: {x: 0, y: 0}
+    team: 0
+  - unit: {fileID: 0}
+    position: {x: 0, y: 0}
+    team: 0
   actionPointsOverride: 0
   width: 25
   depth: 28
