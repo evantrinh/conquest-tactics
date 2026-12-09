@@ -12,10 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a522c5e1141c1144f8bbb93d596bba29, type: 3}
   m_Name: Red_Catapult
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
-  displayName: Test Unit 2
+  displayName: Red Catapult
   maxHP: 10
   attack: 5
   moveRange: 1
   attackRange: 5
   attackPattern: {fileID: 0}
+  skill: {fileID: 0}
   modelPrefab: {fileID: 8233792383913412468, guid: a88a4eddccaae1043a51329663798c0a, type: 3}
+  portrait: {fileID: 21300000, guid: 442e72e75986fbd4ea64e757dba80390, type: 3}

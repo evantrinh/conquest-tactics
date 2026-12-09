@@ -9,7 +9,7 @@ public static class UnitMotion
     const float FacingOffset = 0f;
     const float TurnSpeed = 720f; // degrees per second
 
-    static Quaternion FaceRotation(Vector3 dir)
+    public static Quaternion FaceRotation(Vector3 dir)
     {
         dir.y = 0f;
         if (dir.sqrMagnitude < 0.0001f) return Quaternion.identity;

@@ -9,6 +9,13 @@ public class GridManager : MonoBehaviour, IGrid
     public TileSet tileSet;
     public float heightStep = 0.5f;
 
+    [Tooltip("Shows the board as a pillar of ground against a sky gradient. Off uses the flat plane under the board.")]
+    public bool landSlice = true;
+    [Tooltip("How far the sides reach down. Make it long enough to leave the bottom of the screen.")]
+    public float landDepth = 14f;
+    [Tooltip("How much of the sides the camera makes room for. The rest runs off screen.")]
+    public float framedDepth = 1f;
+
     // World-space box around the finished board. The camera uses it to frame the level.
     public Bounds BoardBounds { get; private set; }
 
@@ -43,7 +50,7 @@ public class GridManager : MonoBehaviour, IGrid
 
         rotateLight();
         adjustFog();
-        spawnPlane();
+        if (!landSlice) spawnPlane();
         applyWeather();
 
         var container = new GameObject(ContainerName);
@@ -51,6 +58,28 @@ public class GridManager : MonoBehaviour, IGrid
         // In edit mode, keep generated tiles out of the saved scene file
         if (!Application.isPlaying) container.hideFlags = HideFlags.DontSave;
 
+        int maxHeight = BuildBoard(container.transform, level, tileSet, heightStep);
+
+        float below = 0f;
+        if (landSlice)
+        {
+            LandSlice.Build(container.transform, tileSet.fallbackPrefab, level.width, level.depth, landDepth);
+            if (Application.isPlaying) LandBackdrop.Build(container.transform, level);
+            below = Mathf.Min(framedDepth, landDepth);
+        }
+
+        float maxTop = (maxHeight + 1) * heightStep;
+        BoardBounds = new Bounds(
+            transform.position + new Vector3((level.width - 1) / 2f, (maxTop - below) / 2f, (level.depth - 1) / 2f),
+            new Vector3(level.width, maxTop + below, level.depth));
+
+        GameEvents.OnLevelBuilt?.Invoke(BoardBounds);
+    }
+
+    // Creates the tiles of a level under the container and returns the highest step on it.
+    // The menu preview uses this too, so both draw a level the same way.
+    public static int BuildBoard(Transform container, LevelData level, TileSet tileSet, float heightStep)
+    {
         var block = new MaterialPropertyBlock();
         int maxHeight = 0;
 
@@ -62,7 +91,7 @@ public class GridManager : MonoBehaviour, IGrid
             maxHeight = Mathf.Max(maxHeight, h);
             float top = (h + 1) * heightStep;
 
-            var tile = Instantiate(tileSet.GetPrefab(type), container.transform);
+            var tile = Instantiate(tileSet.GetPrefab(type), container);
             tile.name = "Tile_" + x + "_" + y + "_" + type;
             tile.transform.localScale = new Vector3(1, top, 1);
             tile.transform.localPosition = new Vector3(x, top / 2f, y);
@@ -73,12 +102,7 @@ public class GridManager : MonoBehaviour, IGrid
             ApplyAppearance(tile, entry, block);
         }
 
-        float maxTop = (maxHeight + 1) * heightStep;
-        BoardBounds = new Bounds(
-            transform.position + new Vector3((level.width - 1) / 2f, maxTop / 2f, (level.depth - 1) / 2f),
-            new Vector3(level.width, maxTop, level.depth));
-
-        GameEvents.OnLevelBuilt?.Invoke(BoardBounds);
+        return maxHeight;
     }
 
     // Colours a tile without creating a new material for each one

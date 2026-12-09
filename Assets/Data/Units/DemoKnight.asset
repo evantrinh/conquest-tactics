@@ -12,10 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a522c5e1141c1144f8bbb93d596bba29, type: 3}
   m_Name: DemoKnight
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
-  displayName: Test Unit 1
+  displayName: Demo Knight
   maxHP: 10
   attack: 3
   moveRange: 3
   attackRange: 1
   attackPattern: {fileID: 0}
+  skill: {fileID: 0}
   modelPrefab: {fileID: 6623314125731685814, guid: 13966d162dba024459b45ca1c8ff76c4, type: 3}
+  portrait: {fileID: 21300000, guid: b90b19b17abb9464ab15d05b32e3d9e9, type: 3}

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a522c5e1141c1144f8bbb93d596bba29, type: 3}
+  m_Name: Tutorial_RedVeteran
+  m_EditorClassIdentifier: Assembly-CSharp::UnitData
+  displayName: Red Soldier
+  maxHP: 115
+  attack: 30
+  moveRange: 2
+  attackRange: 1
+  attackPattern: {fileID: 0}
+  skill: {fileID: 0}
+  modelPrefab: {fileID: 4181782949725422952, guid: 5d69e27a33c769545b2b4bcc87a51ce8, type: 3}
+  portrait: {fileID: 21300000, guid: c1c690e98378071409b0c188016f5f2d, type: 3}

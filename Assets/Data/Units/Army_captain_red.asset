@@ -12,10 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a522c5e1141c1144f8bbb93d596bba29, type: 3}
   m_Name: Army_captain_red
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
-  displayName: 
+  displayName: Red Captain
   maxHP: 5
   attack: 3
   moveRange: 3
   attackRange: 1
   attackPattern: {fileID: 0}
+  skill: {fileID: 0}
   modelPrefab: {fileID: 4372106158951126838, guid: 2243d9fb894b3fc4aa09b400df1e4a40, type: 3}
+  portrait: {fileID: 0}

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92f7e955c5b92dd439c1119a33ccc7a2, type: 3}
   m_Name: SkillCampaign
   m_EditorClassIdentifier: Assembly-CSharp::CampaignData
-  campaignName: Skill Test
+  campaignName: Skill Trials
   description: Levels built around skills.
   levels:
   - {fileID: 11400000, guid: ca0a8d0727d8b1648af99b32ae5af3c5, type: 2}

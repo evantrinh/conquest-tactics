@@ -6,6 +6,7 @@
     <ui:Style src="Battle.uss" />
     <ui:Style src="WorldOverlay.uss" />
     <ui:Style src="BattleOverlay.uss" />
+    <ui:Style src="Intro.uss" />
     <ui:Template name="UnitCard" src="../UnitCard/UnitCard.uxml" />
     <ui:Template name="ActionFan" src="../ActionFan/ActionFan.uxml" />
     <ui:VisualElement name="battleRoot" class="screen battle-root" picking-mode="Ignore">
@@ -42,6 +43,8 @@
 
         <ui:Instance template="UnitCard" picking-mode="Ignore" />
         <ui:Instance template="ActionFan" picking-mode="Ignore" />
+        <ui:VisualElement name="turnBannerHost" class="turn-banner-host" picking-mode="Ignore" />
+        <ui:VisualElement name="introHost" class="intro-host" picking-mode="Ignore" />
         <ui:VisualElement name="overlayHost" class="overlay-host" picking-mode="Ignore" />
     </ui:VisualElement>
 </ui:UXML>

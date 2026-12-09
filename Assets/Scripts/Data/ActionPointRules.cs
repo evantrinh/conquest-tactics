@@ -8,7 +8,7 @@ public class ActionPointRules : ScriptableObject
     public float poolPerUnit = 0.75f;
     public int flatBonus = 0;
 
-    [Tooltip("Cost of a unit's move. Each unit can move once per turn.")]
+    [Tooltip("Cost of a unit's move. Each unit can move once per turn, and not after it attacks.")]
     public int moveCost = 0;
     [Tooltip("Cost of an attack or a skill.")]
     public int actionCost = 1;

@@ -12,10 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a522c5e1141c1144f8bbb93d596bba29, type: 3}
   m_Name: Red_Cavalry_Archer
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
-  displayName: 
+  displayName: Red Cavalry Archer
   maxHP: 15
   attack: 3
   moveRange: 5
   attackRange: 8
   attackPattern: {fileID: 0}
+  skill: {fileID: 0}
   modelPrefab: {fileID: 4403840279280710734, guid: b83ab2f556de25c45b3d880f3bcdf994, type: 3}
+  portrait: {fileID: 21300000, guid: 65a4a5fb15ace8541bffb97dd9afb936, type: 3}

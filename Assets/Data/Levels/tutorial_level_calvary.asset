@@ -12,7 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd88926bdc0cc5a4cb3e81904ccaa04e, type: 3}
   m_Name: tutorial_level_calvary
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
-  levelName: Tutorial Level Calvary
+  levelName: Tutorial Level Cavalry
+  intro:
+  - speaker: 
+    unit: {fileID: 11400000, guid: ca0c696786104ce9a3563f4693b54496, type: 2}
+    text: "A Red rider carries orders to his king. He must not arrive."
+  - speaker: 
+    unit: {fileID: 11400000, guid: ca0c696786104ce9a3563f4693b54496, type: 2}
+    text: "My horse is swift. Charge when you can strike on the same turn."
   layout: '#1 #0 #0 #0 #0 #0 #0 #0 #1
 
     #0 +0 +0 +0 +0 +0 +0 +0 #0
@@ -41,10 +48,10 @@ MonoBehaviour:
   fogTint: {r: 1, g: 1, b: 1, a: 1}
   planeColor: {r: 0.6509434, g: 0.6509434, b: 0.6509434, a: 1}
   spawns:
-  - unit: {fileID: 11400000, guid: 109242e1d70ab664ab304f24482657cc, type: 2}
+  - unit: {fileID: 11400000, guid: ca0c696786104ce9a3563f4693b54496, type: 2}
     position: {x: 1, y: 4}
     team: 0
-  - unit: {fileID: 11400000, guid: c239d0dc769b2604e8837288a983e1b1, type: 2}
+  - unit: {fileID: 11400000, guid: 214ac7f8fca14c74a682328309e6e462, type: 2}
     position: {x: 7, y: 4}
     team: 1
   actionPointsOverride: 0

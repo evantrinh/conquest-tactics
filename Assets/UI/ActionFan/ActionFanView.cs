@@ -1,3 +1,4 @@
+using ContourUI;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -8,6 +9,7 @@ public class ActionFanView : MonoBehaviour
     VisualElement fan, skillButton, waitButton;
     Label skillText, skillCost;
     Camera cam;
+    Unit fanned;   // the unit the fan is open on
 
     void OnEnable()
     {
@@ -31,7 +33,13 @@ public class ActionFanView : MonoBehaviour
         bool show = unit != null && unit.team == Team.Player && battle.CurrentTeam == Team.Player &&
                     !battle.LevelOver && (input.IsSelecting || input.IsTargeting);
         fan.EnableInClassList("hidden", !show);
-        if (!show) return;
+        if (!show) { fanned = null; return; }
+        if (fanned != unit)
+        {
+            fanned = unit;
+            skillButton.Enter("from-pop");
+            waitButton.Enter("from-pop", 50);
+        }
 
         if (cam == null) cam = Camera.main;
         if (cam == null) return;

@@ -20,3 +20,4 @@ MonoBehaviour:
   attackPattern: {fileID: 0}
   skill: {fileID: 0}
   modelPrefab: {fileID: 8789220374752079725, guid: 93c29ce372377474b95adb55d122f42f, type: 3}
+  portrait: {fileID: 21300000, guid: cb52fc4fce4a28d429cce71f779469c4, type: 3}
