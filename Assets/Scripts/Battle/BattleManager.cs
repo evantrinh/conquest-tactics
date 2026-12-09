@@ -75,7 +75,7 @@ public class BattleManager : MonoBehaviour
     public int ActionCost(Unit unit) => unit.team == Team.Player ? Points.Rules.actionCost : 0;
 
     public bool CanMove(Unit unit) =>
-        !LevelOver && !waited.Contains(unit) && !moved.Contains(unit) &&
+        !LevelOver && !waited.Contains(unit) && !moved.Contains(unit) && !acted.Contains(unit) &&
         (MoveCost(unit) == 0 || Points.CanSpend(MoveCost(unit)));
 
     public bool CanAct(Unit unit) =>

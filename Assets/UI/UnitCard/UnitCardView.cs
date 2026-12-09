@@ -104,7 +104,6 @@ public class UnitCardView : MonoBehaviour
     {
         if (!battle.CanSelect(unit)) return "DONE";
         if (!battle.CanMove(unit)) return "MOVED";
-        if (battle.HasActed(unit)) return "ACTED";
         return "READY";
     }
 }
