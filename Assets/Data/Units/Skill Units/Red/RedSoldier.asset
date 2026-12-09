@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: RedSoldier
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
   displayName: Red Soldier
-  maxHP: 130
-  attack: 35
+  maxHP: 100
+  attack: 25
   moveRange: 3
   attackRange: 1
   attackPattern: {fileID: 0}

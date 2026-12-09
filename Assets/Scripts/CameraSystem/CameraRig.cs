@@ -12,6 +12,8 @@ public class CameraRig : MonoBehaviour
     public float startYaw = 45f;
     public float margin = 1.15f;       // spare room around the board
     public float boardZoom = 0.85f;    // below 1 moves the overview closer
+    [Tooltip("A selected unit is never shown from further than this, so big maps zoom in as far as small ones.")]
+    public float maxFocusSize = 4f;
     [Tooltip("Moves the board down the screen, clear of the top panels. A share of the half height.")]
     public float screenDrop = 0.08f;
     public float smoothTime = 0.25f;
@@ -99,7 +101,7 @@ public class CameraRig : MonoBehaviour
 
         Pan();
 
-        float targetSize = OverviewSize() * (overview ? 1f : focusZoom);
+        float targetSize = overview ? OverviewSize() : Mathf.Min(OverviewSize() * focusZoom, maxFocusSize);
         focus = Vector3.SmoothDamp(focus, focusTarget + pan, ref focusVel, smoothTime);
         yaw = Mathf.SmoothDamp(yaw, yawTarget, ref yawVel, smoothTime);
         size = Mathf.SmoothDamp(size, targetSize, ref sizeVel, smoothTime);
