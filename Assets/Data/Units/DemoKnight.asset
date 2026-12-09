@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a522c5e1141c1144f8bbb93d596bba29, type: 3}
   m_Name: DemoKnight
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
-  displayName: Test Unit 1
+  displayName: Demo Knight
   maxHP: 10
   attack: 3
   moveRange: 3

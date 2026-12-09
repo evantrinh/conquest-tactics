@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: TestCatalog1
   m_EditorClassIdentifier: Assembly-CSharp::GameCatalog
   campaigns:
-  - {fileID: 11400000, guid: 937188a871f366f4ab5957f522b19be2, type: 2}
+  - {fileID: 11400000, guid: 6ce19b10e0494bdcb75bb6947652142c, type: 2}
+  - {fileID: 11400000, guid: 162ccfeb44234af3a6911b91af761279, type: 2}
   - {fileID: 11400000, guid: 67cdfa5b3145f88469d69eac8c398b07, type: 2}

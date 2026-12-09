@@ -13,6 +13,16 @@ MonoBehaviour:
   m_Name: mountain_castle
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelName: Mountain Castle
+  intro:
+  - speaker: Scout
+    unit: {fileID: 0}
+    text: "The Red King has taken Stonewatch Castle."
+  - speaker: Scout
+    unit: {fileID: 0}
+    text: "From these walls he rules the mountain road. There is only one way in."
+  - speaker: Scout
+    unit: {fileID: 0}
+    text: "The rain will slow our feet and dull our blades."
   layout: 'd0 d0 d0 d0 d0 s0 s1 s1 s1 s1 s2 s2 s5 s5 s5 s5 s5 #9 s5 s5 s5 s5 s5 s5 s5
 
     d0 d0 d0 d0 d0 s0 s1 s3 s1 s1 s2 s2 s5 s5 s5 s5 s5 #9 s5 s5 s5 s5 s5 s5 s5

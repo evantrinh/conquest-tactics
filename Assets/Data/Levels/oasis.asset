@@ -13,6 +13,16 @@ MonoBehaviour:
   m_Name: oasis
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelName: Oasis
+  intro:
+  - speaker: Scout
+    unit: {fileID: 0}
+    text: "This is the last water before the Red capital."
+  - speaker: Scout
+    unit: {fileID: 0}
+    text: "Hold it and our army marches on. Lose it and we die of thirst."
+  - speaker: Scout
+    unit: {fileID: 0}
+    text: "A sandstorm is coming. Stay close."
   layout: '+0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0
 
     +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0

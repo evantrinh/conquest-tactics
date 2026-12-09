@@ -13,6 +13,13 @@ MonoBehaviour:
   m_Name: tutorial_level_archers_2
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelName: Tutorial Level Archer 2
+  intro:
+  - speaker: 
+    unit: {fileID: 11400000, guid: a1b8ed30c0fc4144824b04c35583220e, type: 2}
+    text: "The thieves ran over the ridge with our grain."
+  - speaker: 
+    unit: {fileID: 11400000, guid: a1b8ed30c0fc4144824b04c35583220e, type: 2}
+    text: "Find the high ground. My arrows fall harder from above."
   layout: '#1 #0 #0 #0 #0 #0 #1
 
     #0 +0 +1 +2 +1 +0 #0
@@ -37,10 +44,10 @@ MonoBehaviour:
   fogTint: {r: 1, g: 1, b: 1, a: 1}
   planeColor: {r: 0.6509434, g: 0.6509434, b: 0.6509434, a: 1}
   spawns:
-  - unit: {fileID: 11400000, guid: c7f12ae73a7c952408153eaf89ec07bf, type: 2}
+  - unit: {fileID: 11400000, guid: a1b8ed30c0fc4144824b04c35583220e, type: 2}
     position: {x: 1, y: 3}
     team: 0
-  - unit: {fileID: 11400000, guid: 0e841e790d2355247964362f9903af26, type: 2}
+  - unit: {fileID: 11400000, guid: f336748304754e06a91ca5fd0305e6bc, type: 2}
     position: {x: 5, y: 3}
     team: 1
   actionPointsOverride: 0

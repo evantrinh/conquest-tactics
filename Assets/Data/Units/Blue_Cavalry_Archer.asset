@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a522c5e1141c1144f8bbb93d596bba29, type: 3}
   m_Name: Blue_Cavalry_Archer
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
-  displayName: 
+  displayName: Cavalry Archer
   maxHP: 15
   attack: 3
   moveRange: 5

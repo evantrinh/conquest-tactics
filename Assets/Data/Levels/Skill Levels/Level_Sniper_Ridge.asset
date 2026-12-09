@@ -13,6 +13,16 @@ MonoBehaviour:
   m_Name: Level_Sniper_Ridge
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelName: Sniper Ridge
+  intro:
+  - speaker: 
+    unit: {fileID: 11400000, guid: 0ed7b0a6520d84b4e8cab424de2bf18f, type: 2}
+    text: "They stole the shrine relic and fled up the ridge."
+  - speaker: 
+    unit: {fileID: 11400000, guid: 0ed7b0a6520d84b4e8cab424de2bf18f, type: 2}
+    text: "Their bows are waiting for us up there."
+  - speaker: 
+    unit: {fileID: 11400000, guid: 3a22bd9a7fc5dac47bd6dc36bbde5cf2, type: 2}
+    text: "Then we climb together. Stay behind my shield."
   layout: 'g0 g0 g0 g1 g1 g2 g2 g1 g0 g0
 
     g0 g0 g1 g1 g2 g3 g3 g2 g1 g0

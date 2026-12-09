@@ -13,6 +13,16 @@ MonoBehaviour:
   m_Name: Level_Crossfire
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelName: Crossfire
+  intro:
+  - speaker: 
+    unit: {fileID: 11400000, guid: 226efa757f3b06b40b360c540f2d423d, type: 2}
+    text: "It was a trap. They are on both sides of us."
+  - speaker: 
+    unit: {fileID: 11400000, guid: 226efa757f3b06b40b360c540f2d423d, type: 2}
+    text: "Stay close so my light can reach you."
+  - speaker: 
+    unit: {fileID: 11400000, guid: 0ed7b0a6520d84b4e8cab424de2bf18f, type: 2}
+    text: "Break one side first. Then we take back the relic."
   layout: 'g0 g0 g0 g0 g0 g0 g0 g0 g0
 
     g0 #1 g0 g0 g0 g0 g0 #1 g0
@@ -30,6 +40,15 @@ MonoBehaviour:
     g0 #1 g0 g0 g0 g0 g0 #1 g0
 
     g0 g0 g0 g0 g0 g0 g0 g0 g0'
+  lightRotation: {x: 90, y: 0}
+  weatherEffect: {fileID: 0}
+  weatherPos: {x: 0, y: 0, z: 0}
+  weatherRotation: {x: 0, y: 0, z: 0}
+  weatherScale: {x: 1, y: 1}
+  toggleFog: 0
+  fogDensity: 0
+  fogTint: {r: 1, g: 1, b: 1, a: 1}
+  planeColor: {r: 1, g: 1, b: 1, a: 1}
   spawns:
   - unit: {fileID: 11400000, guid: 013eae7c98a9ec24283cc8b3d7f2b3a8, type: 2}
     position: {x: 4, y: 4}

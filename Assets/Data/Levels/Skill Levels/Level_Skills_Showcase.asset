@@ -13,6 +13,16 @@ MonoBehaviour:
   m_Name: Level_Skills_Showcase
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelName: Skill Showcase
+  intro:
+  - speaker: 
+    unit: {fileID: 11400000, guid: 013eae7c98a9ec24283cc8b3d7f2b3a8, type: 2}
+    text: "Red mages are raiding the old shrines. The Queen has called on us."
+  - speaker: 
+    unit: {fileID: 11400000, guid: 3a22bd9a7fc5dac47bd6dc36bbde5cf2, type: 2}
+    text: "Four old friends and four old gifts. Just like before."
+  - speaker: 
+    unit: {fileID: 11400000, guid: 013eae7c98a9ec24283cc8b3d7f2b3a8, type: 2}
+    text: "Our gifts spend Skill Points. We gain more each turn."
   layout: 'g0 g0 g0 w0 g0 g0 g0 g0
 
     g0 g1 g1 w0 g1 g1 g1 g0
