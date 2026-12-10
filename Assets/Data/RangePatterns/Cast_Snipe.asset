@@ -12,23 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16b007dbee93f69429529dcbef687d9c, type: 3}
   m_Name: Cast_Snipe
   m_EditorClassIdentifier: Assembly-CSharp::RangePattern
-  preset: 0
-  size: 1
-  offsets:
-  - {x: 3, y: 0}
-  - {x: -3, y: 0}
-  - {x: 0, y: 3}
-  - {x: 0, y: -3}
-  - {x: 4, y: 0}
-  - {x: -4, y: 0}
-  - {x: 0, y: 4}
-  - {x: 0, y: -4}
-  - {x: 5, y: 0}
-  - {x: -5, y: 0}
-  - {x: 0, y: 5}
-  - {x: 0, y: -5}
-  - {x: 6, y: 0}
-  - {x: -6, y: 0}
-  - {x: 0, y: 6}
-  - {x: 0, y: -6}
+  preset: 2
+  size: 6
+  offsets: []
   includeCenter: 0
