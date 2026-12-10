@@ -16,13 +16,13 @@ MonoBehaviour:
   intro:
   - speaker: Scout
     unit: {fileID: 0}
-    text: "The Red King fled north across the frozen river."
+    text: The Red King fled north across the frozen river.
   - speaker: 
     unit: {fileID: 11400000, guid: 632e5cc3e8623d044995771bc33d3e4d, type: 2}
-    text: "His guard waits on the far bank. They will not let us cross."
+    text: His guard waits on the far bank. They will not let us cross.
   - speaker: 
     unit: {fileID: 11400000, guid: 632e5cc3e8623d044995771bc33d3e4d, type: 2}
-    text: "This cold makes every arm weak. Theirs as well."
+    text: This cold makes every arm weak. Theirs as well.
   layout: "^2 ^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^1 ^0 ^0 ^0 i0 i0 i0 i0 i0 i0 ^0 ^0 ^0 ^0 ^1 ^1 ^1 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2\n^2 ^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^1 ^0 ^0 ^0 i0 i0 i0 i0 i0 i0 ^0 ^0 ^0 ^0 ^1 ^1 ^1 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2\n^2 ^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^1 ^0 ^0 ^0 i0 i0 i0 i0 i0 i0 ^0 ^0 ^0 ^0 ^1 ^1 ^1 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2\n^2 ^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^1 ^0 ^0 ^0 i0 i0 i0 i0 i0 i0 ^0 ^0 ^0 ^0 ^1 ^1 ^1 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2\n^2 ^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^1 ^0 ^0 ^0 i0 i0 i0 i0 i0 i0 ^0 ^0 ^0 ^0 ^1 ^1 ^1 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2\n^2 ^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^1 ^0 ^0 ^0 i0 i0 i0 i0 i0 i0 ^0 ^0 ^0 ^0 ^1 ^1 ^1 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2\n\n^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^0 ^0 ^0 ^0 i0 i0 i0 i0 ^0 ^0 ^0 ^0 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2\n^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^0 ^0 ^0 ^0 i0 i0 i0 i0 ^0 ^0 ^0 ^0 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2\n^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^0 ^0 ^0 ^0 i0 i0 i0 i0 ^0 ^0 ^0 ^0 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2\n^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^0 ^0 ^0 ^0 i0 i0 i0 i0 ^0 ^0 ^0 ^0 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2\n^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^0 ^0 ^0 ^0 i0 i0 i0 i0 ^0 ^0 ^0 ^0 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2\n\n^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^1 ^1 ^1 ^0 ^0 ^0 i0 i0 i0 i0 ^0 ^0 ^1 ^1 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2\n^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^1 ^1 ^1 ^0 ^0 ^0 i0 i0 i0 i0 ^0 ^0 ^1 ^1 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2\n^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^1 ^1 ^1 ^0 ^0 ^0 i0 i0 i0 i0 ^0 ^0 ^1 ^1 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2\n^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^1 ^1 ^1 ^0 ^0 ^0 i0 i0 i0 i0 ^0 ^0 ^1 ^1 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2\n^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^1 ^1 ^1 ^0 ^0 ^0 i0 i0 i0 i0 ^0 ^0 ^1 ^1 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2\n^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^1 ^1 ^1 ^0 ^0 ^0 i0 i0 i0 i0 ^0 ^0 ^1 ^1 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2\n^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^1 ^1 ^1 ^0 ^0 ^0 i0 i0 i0 i0 ^0 ^0 ^1 ^1 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2\n\n^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^1 ^1 ^0 ^0 i0 i0 i0 i0 ^0 ^0 ^1 ^1 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2\n^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^1 ^1 ^0 ^0 i0 i0 i0 i0 ^0 ^0 ^1 ^1 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2\n^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^1 ^1 ^0 ^0 i0 i0 i0 i0 ^0 ^0 ^1 ^1 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2\n^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^1 ^1 ^0 ^0 i0 i0 i0 i0 ^0 ^0 ^1 ^1 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2\n^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^1 ^1 ^0 ^0 i0 i0 i0 i0 ^0 ^0 ^1 ^1 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2\n^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^1 ^1 ^0 ^0 i0 i0 i0 i0 ^0 ^0 ^1 ^1 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2\n\n^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^1 ^1 ^0 ^0 i0 i0 i0 i0 ^0 ^0 ^1 ^1 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2\n^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^1 ^1 ^0 ^0 i0 i0 i0 i0 ^0 ^0 ^1 ^1 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2\n^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^1 ^1 ^0 ^0 i0 i0 i0 i0 ^0 ^0 ^1 ^1 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2\n^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^1 ^1 ^0 ^0 i0 i0 i0 i0 ^0 ^0 ^1 ^1 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2\n^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^1 ^1 ^0 ^0 i0 i0 i0 i0 ^0 ^0 ^1 ^1 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2\n^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^1 ^1 ^0 ^0 i0 i0 i0 i0 ^0 ^0 ^1 ^1 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2\n^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^1 ^1 ^0 ^0 i0 i0 i0 i0 ^0 ^0 ^1 ^1 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 \n^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^1 ^1 ^0 ^0 i0 i0 i0 i0 ^0 ^0 ^1 ^1 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2\n^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^1 ^1 ^1 ^1 ^1 ^0 ^0 i0 i0 i0 i0 ^0 ^0 ^1 ^1 ^1 ^1 ^1 ^2 ^2 ^2 ^2 ^2 ^2 ^2 ^2"
   lightRotation: {x: 40, y: 180}
   weatherEffect: {fileID: 3026168913530799384, guid: a9791029fdab73846af2056e048ba551, type: 3}
@@ -30,8 +30,8 @@ MonoBehaviour:
   weatherRotation: {x: 160, y: 0, z: 0}
   weatherScale: {x: 80, y: 80}
   weatherEffectType: 2
-  HPMultiplier: 0.9
-  attackMultiplier: 0.6
+  HPMultiplier: 0.6
+  attackMultiplier: 0.5
   movementRangeMultiplier: 0.75
   attackRangeMultiplier: 0.7
   toggleFog: 1
@@ -39,41 +39,41 @@ MonoBehaviour:
   fogTint: {r: 0.9245283, g: 0.9245283, b: 0.9245283, a: 1}
   planeColor: {r: 0.8867924, g: 0.8867924, b: 0.8867924, a: 1}
   spawns:
-  - unit: {fileID: 11400000, guid: d773d859020a2ce49b0d931d6171ba31, type: 2}
-    position: {x: 4, y: 25}
+  - unit: {fileID: 11400000, guid: 3a22bd9a7fc5dac47bd6dc36bbde5cf2, type: 2}
+    position: {x: 7, y: 26}
     team: 0
-  - unit: {fileID: 11400000, guid: d773d859020a2ce49b0d931d6171ba31, type: 2}
-    position: {x: 4, y: 24}
+  - unit: {fileID: 11400000, guid: 3a22bd9a7fc5dac47bd6dc36bbde5cf2, type: 2}
+    position: {x: 6, y: 24}
     team: 0
-  - unit: {fileID: 11400000, guid: d773d859020a2ce49b0d931d6171ba31, type: 2}
-    position: {x: 4, y: 23}
+  - unit: {fileID: 11400000, guid: 3a22bd9a7fc5dac47bd6dc36bbde5cf2, type: 2}
+    position: {x: 7, y: 22}
     team: 0
-  - unit: {fileID: 11400000, guid: 632e5cc3e8623d044995771bc33d3e4d, type: 2}
-    position: {x: 4, y: 22}
+  - unit: {fileID: 11400000, guid: 3a22bd9a7fc5dac47bd6dc36bbde5cf2, type: 2}
+    position: {x: 5, y: 20}
     team: 0
-  - unit: {fileID: 11400000, guid: 632e5cc3e8623d044995771bc33d3e4d, type: 2}
-    position: {x: 4, y: 21}
+  - unit: {fileID: 11400000, guid: 3a22bd9a7fc5dac47bd6dc36bbde5cf2, type: 2}
+    position: {x: 7, y: 18}
     team: 0
-  - unit: {fileID: 11400000, guid: 632e5cc3e8623d044995771bc33d3e4d, type: 2}
-    position: {x: 4, y: 20}
+  - unit: {fileID: 11400000, guid: 3a22bd9a7fc5dac47bd6dc36bbde5cf2, type: 2}
+    position: {x: 5, y: 16}
     team: 0
-  - unit: {fileID: 11400000, guid: 0e841e790d2355247964362f9903af26, type: 2}
-    position: {x: 31, y: 6}
+  - unit: {fileID: 11400000, guid: 211feca623d82194687bb65947c650b0, type: 2}
+    position: {x: 26, y: 4}
     team: 1
-  - unit: {fileID: 11400000, guid: 0e841e790d2355247964362f9903af26, type: 2}
-    position: {x: 31, y: 7}
+  - unit: {fileID: 11400000, guid: 211feca623d82194687bb65947c650b0, type: 2}
+    position: {x: 26, y: 6}
     team: 1
-  - unit: {fileID: 11400000, guid: 0e841e790d2355247964362f9903af26, type: 2}
-    position: {x: 31, y: 8}
+  - unit: {fileID: 11400000, guid: 211feca623d82194687bb65947c650b0, type: 2}
+    position: {x: 25, y: 8}
     team: 1
-  - unit: {fileID: 11400000, guid: 0e841e790d2355247964362f9903af26, type: 2}
-    position: {x: 31, y: 9}
+  - unit: {fileID: 11400000, guid: 211feca623d82194687bb65947c650b0, type: 2}
+    position: {x: 25, y: 10}
     team: 1
-  - unit: {fileID: 11400000, guid: 0e841e790d2355247964362f9903af26, type: 2}
-    position: {x: 31, y: 10}
+  - unit: {fileID: 11400000, guid: 211feca623d82194687bb65947c650b0, type: 2}
+    position: {x: 24, y: 12}
     team: 1
-  - unit: {fileID: 11400000, guid: 0e841e790d2355247964362f9903af26, type: 2}
-    position: {x: 31, y: 11}
+  - unit: {fileID: 11400000, guid: 211feca623d82194687bb65947c650b0, type: 2}
+    position: {x: 25, y: 14}
     team: 1
   actionPointsOverride: 0
   width: 36
