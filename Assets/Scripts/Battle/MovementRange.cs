@@ -6,8 +6,10 @@ public static class MovementRange
     static readonly Vector2Int[] Dirs =
         { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
 
+    public const int MaxStep = 2;
+
     // Returns every reachable tile with the movement points spent to reach it.
-    // A climb of more than 1 level is blocked, and each step uphill costs extra.
+    // A step up or down of more than MaxStep levels is blocked, and each level uphill costs extra.
     public static Dictionary<Vector2Int, int> GetReachable(
         IGrid grid, Vector2Int start, int movePoints, HashSet<Vector2Int> blocked = null) =>
         GetReachable(grid, start, movePoints, blocked, out _);
@@ -36,7 +38,7 @@ public static class MovementRange
                 if (blocked != null && blocked.Contains(next)) continue;
 
                 int climb = grid.GetHeight(next) - grid.GetHeight(current);
-                if (climb > 1) continue;
+                if (Mathf.Abs(climb) > MaxStep) continue;
                 int step = 1 + Mathf.Max(0, climb);
 
                 int total = cost[current] + step;
