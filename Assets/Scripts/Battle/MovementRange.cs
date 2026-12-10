@@ -6,7 +6,7 @@ public static class MovementRange
     static readonly Vector2Int[] Dirs =
         { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
 
-    public const int MaxStep = 2;
+    public const int MaxStep = 1;   // attacks are not limited by height
 
     // Returns every reachable tile with the movement points spent to reach it.
     // A step up or down of more than MaxStep levels is blocked, and each level uphill costs extra.
