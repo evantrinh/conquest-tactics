@@ -272,9 +272,13 @@ MonoBehaviour:
   pitch: 33
   startYaw: 45
   margin: 1.15
+  boardZoom: 0.85
+  maxFocusSize: 4
+  screenDrop: 0.08
   smoothTime: 0.25
   rotateLeftKey: 113
   rotateRightKey: 101
+  panSpeed: 1
 --- !u!1 &243125429
 GameObject:
   m_ObjectHideFlags: 0
@@ -5755,9 +5759,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridManager
   mainDirectionalLight: {fileID: 243125429}
-  level: {fileID: 11400000, guid: 24ed60930f96b5f4ca725eea685bcb98, type: 2}
+  level: {fileID: 11400000, guid: b009219b66e268842b7480521912d5ff, type: 2}
   tileSet: {fileID: 11400000, guid: fbb264ad0bbe78c468e76055fd189a75, type: 2}
   heightStep: 0.5
+  landSlice: 1
+  landDepth: 14
+  framedDepth: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
