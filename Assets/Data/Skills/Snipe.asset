@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Snipe
   effect: 0
   targeting: 0
-  description: A heavy shot at one tile, 3 to 6 tiles away in a straight line.
+  description: A heavy shot at one tile, up to 6 tiles away in a straight line.
   castAnimation: 0
   spCost: 3
   actionCost: 1
