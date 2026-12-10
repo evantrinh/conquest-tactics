@@ -133,7 +133,8 @@ public static class EnemyAI
         return a.center.x < b.center.x;
     }
 
-    // Walks the route to the nearest foe and stops on the furthest free tile within reach
+    // Walks the route to the nearest foe and stops on the furthest free tile within reach.
+    // With no route to any foe, it heads for the spot on its own ground that is closest to one.
     static Vector2Int Advance(IGrid grid, Unit self,
         Dictionary<Vector2Int, int> reach, Dictionary<Vector2Int, Unit> foes)
     {
@@ -151,7 +152,21 @@ public static class EnemyAI
                 found = true;
             }
         }
-        if (!found) return self.gridPos;
+        if (!found)
+        {
+            goal = self.gridPos;
+            int closest = DistanceToFoes(goal, foes);
+            foreach (var p in cost.Keys)
+            {
+                int distance = DistanceToFoes(p, foes);
+                if (distance < closest || (distance == closest &&
+                    (cost[p] < cost[goal] || (cost[p] == cost[goal] && (p.y < goal.y || (p.y == goal.y && p.x < goal.x))))))
+                {
+                    goal = p;
+                    closest = distance;
+                }
+            }
+        }
 
         // The route runs goal back to start, so the first reachable tile met is the furthest along
         var step = goal;
@@ -161,5 +176,14 @@ public static class EnemyAI
             step = cameFrom[step];
         }
         return self.gridPos;
+    }
+
+    // Tiles to the nearest foe, ignoring the terrain
+    static int DistanceToFoes(Vector2Int from, Dictionary<Vector2Int, Unit> foes)
+    {
+        int best = FarAway;
+        foreach (var p in foes.Keys)
+            best = Mathf.Min(best, Mathf.Abs(p.x - from.x) + Mathf.Abs(p.y - from.y));
+        return best;
     }
 }
